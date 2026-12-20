@@ -72,6 +72,8 @@ const data = JSON.parse(read(at(index.experimentData)));
 assert.equal(data.results.length,16);
 assert.equal(data.bound,8);
 assert.equal(data.inputs,81);
+assert.deepEqual(data.tuple_order,['free','want','grant','left'],'tuple_order');
+assert.equal(data.tuples,(data.bound+1)**4,'tuples');
 const labels = ['budget','request','full','balance'];
 // Cross-check the Python subset enumeration using direct enumeration per mask.
 for (const [mask,row] of data.results.entries()) {
