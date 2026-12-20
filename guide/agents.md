@@ -52,4 +52,4 @@ Preserve the original tree. Include commands and the first failing fact.
 | Did it tolerate failure? | Malformed input, resource boundaries and output failure |
 | Can another agent continue? | Changed files, remaining goals, assumptions and the next command |
 
-A useful handoff is short. “The four allocator clauses passed for the pinned revision. The CLI's ordering was exercised against a prefix-sum oracle. We have no theorem about serialized output.” Each sentence makes a claim a reviewer can check.
+A useful handoff is short. “The compiler checked the allocator and the ordered queue against their models. The process tests compared JSON with a prefix-sum oracle. We have no theorem about serialized output.” Each sentence makes a claim a reviewer can check.

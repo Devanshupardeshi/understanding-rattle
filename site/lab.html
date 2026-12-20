@@ -1,0 +1,18 @@
+<section class="lab" id="clause-lab" aria-label="Test the four allocation clauses" hidden>
+  <div class="lab-top"><strong>Test the contract</strong><button type="button" id="reset-lab">Reset</button></div>
+  <p>Switch off a promise. Which wrong results become legal?</p>
+  <fieldset>
+    <legend>Required clauses</legend>
+    <label><input type="checkbox" value="budget" checked><span>budget</span>Grant fits the pool</label>
+    <label><input type="checkbox" value="request" checked><span>request</span>Grant fits the job</label>
+    <label><input type="checkbox" value="full" checked><span>full</span>One limit is reached</label>
+    <label><input type="checkbox" value="balance" checked><span>balance</span>No slots disappear or appear</label>
+  </fieldset>
+  <div class="lab-reading" aria-live="polite" aria-atomic="true">
+    <div class="lab-score"><strong id="wrong-count">0</strong> wrong answers allowed</div>
+    <div class="lab-track" aria-hidden="true"><i></i></div>
+    <div id="affected">0 of 81 inputs allow a wrong answer.</div>
+    <div id="witness"></div>
+  </div>
+  <small>Finite enumeration · Each of the four quantities ranges from 0 to 8.</small>
+</section>

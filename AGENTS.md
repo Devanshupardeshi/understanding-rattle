@@ -7,11 +7,12 @@ This is an independent Rattle programming guide and a runnable Bazel module. The
 - Building software with Rattle? Read [the portable skill](skills/build-rattle/SKILL.md) and [the application walkthrough](guide/slotplan.md).
 - Changing a promise? Read [the contract](guide/contracts.md) and edit [the allocator](examples/slots/src/lib.rt). Explain which old clients the change affects.
 - Working on an AnTT goal? Start with [the proof guide](guide/proofs.md). Use names printed by the compiler.
-- Reviewing a release? Check the [review gates](guide/release.md). Distinguish local proof obligations from the whole program's externally visible behavior.
+- Reproducing our findings? Read [the experiments](guide/experiments.md). Run `python3 labs/clauses.py` and `python3 labs/queue.py`. Check the counts against `labs/results.json`.
+- Reviewing a release? Run [the fresh review](guide/review.md) on a trusted clean checkout. Check the [review gates](guide/release.md). Distinguish local proof obligations from the whole program's externally visible behavior.
 
 ## Repository checks
 
-Run `bash scripts/verify.sh` on a prepared Linux host after any change to Rattle, AnTT, Bazel or behavior. After a successful build run `python3 scripts/challenge.py` to check the intended proof failures. Use [setup](guide/setup.md) to locate the compiler. Never hide a regression by relaxing a clause or changing proof settings. Keep the CLI grammar, JSON, error behavior and independent Python oracle aligned.
+For a quick review of simple AnTT match arms, run `python3 scripts/check_patterns.py examples`. Run `bash scripts/verify.sh` on a prepared Linux host after any change to Rattle, AnTT, Bazel or behavior. After a successful build run `python3 scripts/challenge.py` to check the intended proof failures. Use [setup](guide/setup.md) to locate the compiler. Never hide a regression by relaxing a clause or changing proof settings. Keep the CLI grammar, JSON, error behavior and independent Python oracle aligned.
 
 For guide changes, run `npm ci --ignore-scripts` and `npm test` with Node 22+. If chapter metadata changed, regenerate `llms.txt` with `node site/build.mjs --write-index`. Keep examples and source links in sync. Give each claim a reproducible command or an upstream source. Label hypothetical extensions. The allocator is plain Rattle and the CLI is a Rust-dialect adapter. Their functional guarantees differ.
 

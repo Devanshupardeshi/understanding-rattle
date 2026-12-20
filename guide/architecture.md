@@ -31,7 +31,7 @@ Suppose you add a per-job cap of four. A job requesting nine can now receive fou
 
 1. Decide whether the output reports original demand, effective demand or both.
 2. Model effective demand as the smaller of the original request and the cap. Preserve the existing allocator and pass the effective value to it.
-3. Give the wrapper a clause relating both demands. Keep a record of the original request for reporting.
+3. Give the wrapper a clause relating both demands. Decide how the existing `plan` model receives the effective demands. Keep a record of the original request for reporting.
 4. Update the independent prefix oracle to sum capped requests. Test zero, an exact cap, excess capacity and a cap above the entire available budget.
 5. Version or document the interface change. Rebuild every affected caller.
 

@@ -12,6 +12,12 @@
 > [!WARNING]
 > Rattle is an unaudited research preview. Keep it out of production and use trusted examples in isolation. Read [the upstream threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) and the [release review](guide/release.md).
 
+## Our experiments
+
+**How did a proved caller spend 16 of 12 slots?** We built an intentionally wrong caller, ran it, and introduced the same mistake into a function with a queue contract. The first executable granted 7 and 9. The second build failed at the loop invariant. [Reproduce the experiment](guide/experiments.md) or [try all 16 clause combinations](https://devanshupardeshi.github.io/understanding-rattle/experiments/).
+
+[![Fresh Rattle review](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/review.yml/badge.svg)](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/review.yml)
+
 ## What can a proof miss?
 
 A worker pool has twelve free slots. Three jobs request seven, nine and three, in that order. The correct grants are **7, 5 and 0**.
@@ -34,7 +40,9 @@ pub fn allocate(free: u32, want: u32) -> (u32, u32)
 
 Read the four promises. Remove `full` and a function that always grants zero can satisfy all the others. [Try the interactive example](https://devanshupardeshi.github.io/understanding-rattle/) or inspect [the two deliberate failures in CI](https://github.com/Devanshupardeshi/understanding-rattle/actions/runs/50605584522).
 
-Now give the correct function the original budget on every call. Each individual allocation still meets its contract. The application overbooks the pool. That is why the [process tests](scripts/check_cli.py) independently calculate the whole queue's expected result.
+Now give the correct function the original budget on every call. Each individual allocation still meets its contract. The caller overbooks the pool. Slotplan now uses [an AnTT invariant](examples/slots/proofs/Invariants.antt) to check the complete numerical queue. The [process tests](scripts/check_cli.py) independently calculate the whole queue's expected result.
+
+The [build review](guide/review.md) explains what fresh proof outputs address. For a quick check without a compiler, run `python3 scripts/check_patterns.py examples` to find several misleading AnTT pattern shapes. Its scope is intentionally narrow.
 
 ## Run Slotplan
 
@@ -48,14 +56,15 @@ bazel run //examples/slotplan:slotplan -- 12 render=7 export=9 lint=3
 {"capacity":12,"jobs":[{"name":"render","requested":7,"granted":7},{"name":"export","requested":9,"granted":5},{"name":"lint","requested":3,"granted":0}],"remaining":0}
 ```
 
-The [library](examples/slots/src/lib.rt) specifies one allocation. The [application](examples/slotplan/src/main.rt) validates input, preserves order, renders JSON and reports failures. It makes a plan without reserving real workers.
+The [library](examples/slots/src/lib.rt) specifies each allocation, the full ordered list of grants, its length and the final remainder. The [application](examples/slotplan/src/main.rt) validates input, preserves order, renders JSON and reports failures. It makes a plan without reserving real workers.
 
 ```bash
 bash scripts/verify.sh
 python3 scripts/challenge.py
+python3 labs/queue.py
 ```
 
-The first command runs proved builds, native tests and the compiled CLI against an independent model. The second checks that AnTT rejects two intentionally broken copies for the expected clauses. See [the passing Linux run](https://github.com/Devanshupardeshi/understanding-rattle/actions/runs/50605584522). CI pins an [unofficial compiler installer](https://github.com/CS21B043/setup-rattle/blob/904e1c6fca6a3562a1964d2b281451dd12ba0316/action.yml) and checks the compiler digest against [independently reported builds](https://github.com/anthropics/rattle/issues/13).
+The first command runs proved builds, native tests and the compiled CLI against an independent model. The second checks that AnTT rejects two intentionally broken copies for the expected clauses. The third tests a redundant clause and the budget reset. See [the experiment log](https://github.com/Devanshupardeshi/understanding-rattle/actions/runs/50607661209). CI pins an [unofficial compiler installer](https://github.com/CS21B043/setup-rattle/blob/904e1c6fca6a3562a1964d2b281451dd12ba0316/action.yml) and checks the compiler digest against [independently reported builds](https://github.com/anthropics/rattle/issues/13).
 
 ## Choose a chapter
 
@@ -65,6 +74,8 @@ The first command runs proved builds, native tests and the compiled CLI against 
 | Translate Rust or Python habits into Rattle | [Syntax, ownership and dialects](guide/language.md) |
 | Learn `requires`, `ensures` and `#[total]` | [Your first Rattle contract](guide/contracts.md) |
 | Repair an open goal and design a loop invariant | [AnTT proofs](guide/proofs.md) |
+| Test a proved caller and find an underspecified requirement | [Independent experiments](guide/experiments.md) |
+| Review a commit without reusing prior proof outputs | [Fresh build checks](guide/review.md) |
 | Trace a real CLI from arguments to exit codes | [Slotplan walkthrough](guide/slotplan.md) |
 | Design state, persistence, errors and concurrency | [Application architecture](guide/architecture.md) |
 | Package a candidate and assess remaining risks | [Production readiness](guide/release.md) |

@@ -30,6 +30,7 @@ function link(href, source, format) {
   const [relative,fragment] = href.split('#');
   const local = path.posix.normalize(path.posix.join(path.posix.dirname(source),relative));
   if (local.startsWith('../') || !fs.existsSync(local)) throw new Error('Missing link from '+source+' to '+href);
+  if (local === 'labs/results.json') return website+'experiments/results.json';
   const page = inventory.get(local);
   const suffix = fragment ? '#' + fragment : '';
   if (page) return (format === 'html' ? '../' + page.slug + '/' : page.url+'index.md') + suffix;
@@ -38,6 +39,7 @@ function link(href, source, format) {
   return repo + '/blob/main/' + local + suffix;
 }
 const rewrite = (text,source,format) => text.replace(/(\[[^\]\n]+\]\()([^\s)]+)\)/g,(_,start,href)=>start+link(href,source,format)+')');
+const observations = JSON.parse(read('labs/results.json'));
 const search = [];
 for (const p of pages) {
   const sections = p.body.split(/^## /m);
@@ -55,6 +57,11 @@ for (const p of pages) {
     .replace(/<h2>/g,()=>'<h2 id="'+p.toc[h++].anchor+'">')
     .replaceAll('<table>','<div class="table" tabindex="0"><table>').replaceAll('</table>','</table></div>')
     .replace(/<pre><code class="language-([\w-]+)">/g,'<pre data-lang="$1"><code class="language-$1">');
+  if (p.slug === 'experiments') {
+    const widget = read('site/lab.html') +
+        '<script type="application/json" id="clause-data">'+encode(observations)+'</script>';
+    p.article = p.article.replace('<div class="table"', widget+'<div class="table"');
+  }
 }
 
 const intro = read('site/intro.html').replace('{{chapters}}',pages.map(p =>
@@ -119,6 +126,7 @@ function render(p) {
 <link rel="stylesheet" href="${base}assets/style.css">
 <script type="application/ld+json">${encode(schema)}</script>
 <script defer src="${base}assets/app.js"></script>
+${p?.slug==='experiments'?'<link rel="stylesheet" href="../assets/lab.css"><script defer src="../assets/lab.js"></script>':''}
 </head>
 <body data-base="${base}">
 <a class="skip" href="#main">Skip to content</a>
@@ -145,6 +153,8 @@ const indexText = `# Understanding Rattle
 ## Agent entry points
 
 - [Repository](${repo}): Rattle application, AnTT proof configuration, native tests and CI.
+- [Contract experiments](${website}experiments/index.md): One model, all sixteen clause subsets, and a working caller that overbooks the pool.
+- [Experiment data](${website}experiments/results.json): Counterexamples and counts for each clause subset.
 - [Agent skill](${website}SKILL.md): A process for building and reviewing a complete application.
 - [Instructions](${website}AGENTS.md): Project layout and checks.
 - [All chapters and example sources](${website}llms-full.txt): One file for clients with a larger context.
@@ -164,13 +174,15 @@ ${pages.map(p=>'- ['+p.title+']('+p.url+'index.md): '+p.desc).join('\n')}
 if (process.argv.includes('--write-index')) fs.writeFileSync('llms.txt',indexText);
 if (read('llms.txt') !== indexText) throw Error('Index out of date. Run node site/build.mjs --write-index.');
 const files = ['MODULE.bazel','.bazelversion','.bazelrc','examples/slots/BUILD.bazel','examples/slots/src/lib.rt',
- 'examples/slots/proofs/Lib.antt','examples/slotplan/BUILD.bazel','examples/slotplan/src/main.rt',
- 'examples/slotplan/src/input.rt','examples/slotplan/src/report.rt','scripts/verify.sh','scripts/check_cli.py','scripts/challenge.py'];
+ 'examples/slots/proofs/Lib.antt','examples/slots/proofs/Invariants.antt','examples/slots/specs/Lib.antt','examples/slotplan/BUILD.bazel','examples/slotplan/src/main.rt',
+ 'examples/slotplan/src/input.rt','examples/slotplan/src/report.rt','scripts/verify.sh','scripts/check_cli.py','scripts/challenge.py',
+ 'scripts/review.py','scripts/test_review.py','scripts/check_patterns.py','scripts/test_patterns.py','labs/queue.py','labs/clauses.py','labs/results.json'];
 // Pages omits hidden files. Keep the real names in the manifest.
 const snapshot = file => 'source/' + file.replace(/^\./, 'config-') + '.txt';
 const sources = files.map(file=>({file,url:website+snapshot(file)}));
 const skill = read('skills/build-rattle/SKILL.md');
 const agents = rewrite(read('AGENTS.md'),'AGENTS.md','markdown');
+write('experiments/results.json',read('labs/results.json'));
 write('index.html',render());
 for (const p of pages) {
   write(p.slug+'/index.html',render(p));
@@ -180,7 +192,7 @@ for (const f of files) write(snapshot(f),read(f));
 write('AGENTS.md',agents);
 write('SKILL.md',skill);
 write('llms.txt',indexText);
-write('index.json',JSON.stringify({name,website,repository:repo,upstream,skill:website+'SKILL.md',sources,
+write('index.json',JSON.stringify({name,website,repository:repo,upstream,experimentData:website+'experiments/results.json',skill:website+'SKILL.md',sources,
   chapters:pages.map(p=>({title:p.title,description:p.desc,html:p.url,markdown:p.url+'index.md'}))},null,2)+'\n');
 const fence = String.fromCharCode(96).repeat(3);
 write('llms-full.txt',[indexText,agents,skill,...pages.map(x=>x.md),

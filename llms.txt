@@ -5,6 +5,8 @@
 ## Agent entry points
 
 - [Repository](https://github.com/Devanshupardeshi/understanding-rattle): Rattle application, AnTT proof configuration, native tests and CI.
+- [Contract experiments](https://devanshupardeshi.github.io/understanding-rattle/experiments/index.md): One model, all sixteen clause subsets, and a working caller that overbooks the pool.
+- [Experiment data](https://devanshupardeshi.github.io/understanding-rattle/experiments/results.json): Counterexamples and counts for each clause subset.
 - [Agent skill](https://devanshupardeshi.github.io/understanding-rattle/SKILL.md): A process for building and reviewing a complete application.
 - [Instructions](https://devanshupardeshi.github.io/understanding-rattle/AGENTS.md): Project layout and checks.
 - [All chapters and example sources](https://devanshupardeshi.github.io/understanding-rattle/llms-full.txt): One file for clients with a larger context.
@@ -16,8 +18,10 @@
 - [Rattle syntax for Rust and Python developers](https://devanshupardeshi.github.io/understanding-rattle/language/index.md): Read ownership, types, references and expressions in plain Rattle, its Rust dialect and AnTT.
 - [Write your first Rattle contract](https://devanshupardeshi.github.io/understanding-rattle/contracts/index.md): Write requires and ensures clauses. Catch an allocator that satisfies its bounds but does no work.
 - [Debug AnTT proofs and loop invariants](https://devanshupardeshi.github.io/understanding-rattle/proofs/index.md): Read generated goals, repair a proof and derive a loop invariant for a queue.
+- [How a proved caller spent 16 of 12 slots](https://devanshupardeshi.github.io/understanding-rattle/experiments/index.md): Explore all 16 clause combinations and see why a proved caller could spend 16 of 12 slots.
 - [Build a complete Rattle command-line app](https://devanshupardeshi.github.io/understanding-rattle/slotplan/index.md): Trace an application from UTF-8 arguments through checked allocation to JSON and executable tests.
 - [Design a Rattle application from a product brief](https://devanshupardeshi.github.io/understanding-rattle/architecture/index.md): Plan crates, state transitions, persistence, concurrency and error behavior from a product brief.
+- [Check a Rattle build from a fresh commit](https://devanshupardeshi.github.io/understanding-rattle/review/index.md): Recheck one committed build with fresh outputs, inspect the verdict and compare the executable digest.
 - [Production readiness and release checks](https://devanshupardeshi.github.io/understanding-rattle/release/index.md): Package a research build, inspect proof coverage and identify what blocks production deployment.
 - [Teach a coding agent to use Rattle](https://devanshupardeshi.github.io/understanding-rattle/agents/index.md): Use the portable Rattle skill, hand off a feature and review another agent’s work.
 - [Rattle source map and FAQ](https://devanshupardeshi.github.io/understanding-rattle/reference/index.md): Find the relevant upstream code, language rules, standard library, proof assistant and examples.

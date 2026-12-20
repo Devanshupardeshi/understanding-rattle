@@ -49,7 +49,7 @@ The `#[total]` attribute adds termination and freedom from panic under Rattle's 
 | export | 5 | 9 | 5 | 0 |
 | lint | 0 | 3 | 0 | 0 |
 
-A caller sees the contract. It can reuse `balance` even after the implementation changes. This table checks ordering by hand. The four clauses alone allow callers to reorder jobs. Tests for the whole application need to observe that order.
+A caller sees the contract. It can reuse `balance` even after the implementation changes. This table checks ordering by hand. The four clauses alone allow callers to reorder jobs. See [how we caught the reset bug](experiments.md) by placing a second contract around the entire queue. The CLI tests still need to check which names end up attached to the rows.
 
 ## When should I use requires?
 

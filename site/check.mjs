@@ -64,6 +64,32 @@ for (const file of ['README.md','AGENTS.md',...index.chapters.map(x=>'guide/'+x.
 }
 const example = read('guide/contracts.md').split('```rattle\n')[1].split('\n```')[0];
 assert.ok(read('examples/slots/src/lib.rt').includes(example),'Contract in lesson differs from source');
+assert.ok(read('guide/proofs.md').includes(read('examples/slots/proofs/Lib.antt').trimEnd()),'AnTT rules in the guide changed');
+const plan = read('guide/experiments.md').split('```rattle\n')[2].split('\n```')[0];
+assert.ok(read('examples/slots/src/lib.rt').includes(plan),'Queue excerpt changed');
+const data = JSON.parse(read(at(index.experimentData)));
+assert.equal(data.results.length,16);
+assert.equal(data.bound,8);
+assert.equal(data.inputs,81);
+const labels = ['budget','request','full','balance'];
+// Cross-check the Python subset enumeration using direct enumeration per mask.
+for (const [mask,row] of data.results.entries()) {
+  const labelsInOrder = labels.filter((_,i) => mask & (1 << i));
+  const values = Array.from({length:data.bound+1},(_,i)=>i);
+  let wrong = 0, affected = 0, witness = null;
+  for (const f of values) for (const w of values) {
+    let ambiguous = false;
+    for (const g of values) for (const r of values) {
+      if ((mask&1 && g>f) || (mask&2 && g>w) || (mask&4 && g!==f && g!==w) || (mask&8 && g+r!==f)) continue;
+      const left = Math.max(f-w,0);
+      if (r!==left || g!==f-left) {
+        wrong++; ambiguous = true; witness ??= [f,w,g,r];
+      }
+    }
+    if (ambiguous) affected++;
+  }
+  assert.deepEqual(row, {clauses:labelsInOrder,wrong_pairs:wrong,ambiguous_inputs:affected,first_wrong_tuple:witness});
+}
 assert.equal(read('dist/SKILL.md'),read('skills/build-rattle/SKILL.md'));
 assert.ok(fs.statSync('dist/assets/preview.png').size > 10000);
 const key = process.env.INDEXNOW_KEY?.trim();

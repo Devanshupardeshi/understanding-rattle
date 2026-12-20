@@ -3,8 +3,10 @@
   ["language", "Rattle syntax", "Read ownership, types, references and expressions in plain Rattle, its Rust dialect and AnTT.", "Language"],
   ["contracts", "Your first contract", "Write requires and ensures clauses. Catch an allocator that satisfies its bounds but does no work.", "Language"],
   ["proofs", "AnTT proofs", "Read generated goals, repair a proof and derive a loop invariant for a queue.", "Language"],
+  ["experiments", "Contract experiments", "Explore all 16 clause combinations and see why a proved caller could spend 16 of 12 slots.", "Language"],
   ["slotplan", "Build the Slotplan CLI", "Trace an application from UTF-8 arguments through checked allocation to JSON and executable tests.", "Applications"],
   ["architecture", "Application design", "Plan crates, state transitions, persistence, concurrency and error behavior from a product brief.", "Applications"],
+  ["review", "Fresh build checks", "Recheck one committed build with fresh outputs, inspect the verdict and compare the executable digest.", "Applications"],
   ["release", "Release review", "Package a research build, inspect proof coverage and identify what blocks production deployment.", "Applications"],
   ["agents", "For AI agents", "Use the portable Rattle skill, hand off a feature and review another agent’s work.", "Resources"],
   ["reference", "Source map and FAQ", "Find the relevant upstream code, language rules, standard library, proof assistant and examples.", "Resources"]

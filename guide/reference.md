@@ -30,7 +30,7 @@ The upstream README separates development-speed goals from preliminary performan
 
 ## Does a proof replace unit tests?
 
-The checker can establish a property on an entire input domain. A test observes a particular run. If the specification permits the wrong result, a proof can still succeed. If all tests miss the relevant input, an arithmetic mistake may still survive. In [Slotplan](slotplan.md), contracts cover each grant while the independent executable tests check ordering and the shape of the JSON.
+The checker can establish a property on an entire input domain. A test observes a particular run. If the specification permits the wrong result, a proof can still succeed. If all tests miss the relevant input, an arithmetic mistake may still survive. In [Slotplan](slotplan.md), contracts cover each grant and the ordered numeric queue. Independent executable tests check names, ordering and JSON at the CLI boundary.
 
 ## Where can I study a larger program?
 

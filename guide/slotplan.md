@@ -32,8 +32,8 @@ Swapping the first two jobs gives export 9 and render 3. A change in order is a 
 | --- | --- | --- |
 | 1 | [main.rt](../examples/slotplan/src/main.rt) | Decode UTF-8 arguments, recognize `--help` and translate failures into exit codes. |
 | 2 | [input.rt](../examples/slotplan/src/input.rt) | Parse all fields, enforce limits and reject duplicate names before output. |
-| 3 | [report.rt](../examples/slotplan/src/report.rt) | Traverse jobs in input order, carry forward the new budget and assemble the report. |
-| 4 | [lib.rt](../examples/slots/src/lib.rt) | Compute one allocation using four functional clauses and a totality obligation. |
+| 3 | [report.rt](../examples/slotplan/src/report.rt) | Collect requests in input order, call `plan` once and render the returned rows alongside job names. |
+| 4 | [lib.rt](../examples/slots/src/lib.rt) | Check the whole queue against [the AnTT model](../examples/slots/specs/Lib.antt), with `allocate` for each step. |
 | 5 | [main.rt](../examples/slotplan/src/main.rt) | Write and flush the report. Return a distinct status on a detected write failure. |
 
 Open the [binary's BUILD file](../examples/slotplan/BUILD.bazel) to see the relationship. `//examples/slots:slots` is a separate Rattle library. It depends only on the standard library. The CLI uses Rattle's Rust dialect for its adapters and calls the plain Rattle library.
@@ -60,6 +60,8 @@ The oracle counts total demand seen so far using arbitrary-precision integers. I
 
 ## What has a contract?
 
-The allocated amount and remaining budget are specified for **one call**. The queue order, argument grammar, diagnostic text, exit status, JSON format and actual I/O rely on source review and runtime tests here. A successful build of this application does not establish a theorem about its entire JSON output.
+The library specifies a single step with `allocate` and a complete ordered sequence of grants with `plan`. Its [invariant](../examples/slots/proofs/Invariants.antt) keeps the computed prefix and remaining work consistent with the original queue. [The reset experiment](experiments.md) demonstrates the difference this makes.
 
-To extend that claim, move the fold out of `report.rt`. Specify it over a list, return a plan as data, and prove that each output prefix uses exactly the minimum of capacity and prefix demand. Keep rendering at the boundary. Use the same subprocess tests to catch changes to the interface.
+The CLI constructs a vector of request counts and later attaches names to grants. A bug in either adapter could still reorder rows or attach the wrong name. The parser, JSON format, diagnostic text, exit status and actual I/O remain outside the queue theorem. The independent process tests cover concrete examples of each.
+
+To check a committed version with fresh build outputs, follow [the review workflow](review.md).

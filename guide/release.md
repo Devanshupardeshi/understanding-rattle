@@ -4,6 +4,8 @@
 
 ## Build a reviewable candidate
 
+First run a [fresh review of the commit](review.md). Record its compiler digest and application digest. A difference between an ephemeral review build and your local build warrants investigation before you rely on the candidate.
+
 Use the same built executable for tests and packaging. On a clean, trusted Linux checkout with the default sibling layout, run this from the repository root.
 
 ```bash

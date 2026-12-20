@@ -69,10 +69,10 @@ bazel build --override_module=rattle="$RATTLE_WORKSPACE" //examples/slots:slots
 
 ## What CI trusts
 
-The [workflow](../.github/workflows/rattle.yml) uses a [pinned community installer](https://github.com/CS21B043/setup-rattle/blob/904e1c6fca6a3562a1964d2b281451dd12ba0316/action.yml) on a hosted Linux runner. It checks an archive and compiler digest, fetches the corresponding Anthropic sources, and caches Bazel results. The compiler hash reported by [independent builders](https://github.com/anthropics/rattle/issues/13) is below.
+The [fast workflow](../.github/workflows/rattle.yml) uses a [pinned community installer](https://github.com/CS21B043/setup-rattle/blob/904e1c6fca6a3562a1964d2b281451dd12ba0316/action.yml) on a hosted Linux runner. It checks an archive and compiler digest, fetches the corresponding Anthropic sources, and caches Bazel results. The compiler hash reported by [independent builders](https://github.com/anthropics/rattle/issues/13) is below.
 
 ```text
 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
 ```
 
-This lets you compare bytes. It provides no audit of the compiler, installer or cache. For a separate check, bootstrap from source and use a clean local cache. The workflow is limited to trusted pushes on main and manual runs. Review changes before running this preview on them.
+This lets you compare bytes. It provides no audit of the compiler, installer or cache. The [fresh review](review.md) uses the same compiler hash with a new proof output directory. You can also bootstrap from source and compare the resulting compiler. The workflow is limited to trusted pushes on main and manual runs. Review changes before running this preview on them.
