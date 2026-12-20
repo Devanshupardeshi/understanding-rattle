@@ -1,0 +1,63 @@
+//! Validate every request before producing any report.
+
+pub struct Request {
+    pub name: String,
+    pub want: u32,
+}
+
+pub struct Plan {
+    pub capacity: u32,
+    pub jobs: Vec<Request>,
+}
+
+fn count(text: &str) -> Result<u32, &'static str> {
+    if text.is_empty() || text.len() > 10 || !text.bytes().all(|b| b.is_ascii_digit()) {
+        return Err("expected 1 to 10 decimal digits");
+    }
+    text.parse::<u32>().map_err(|_| "count exceeds 4294967295")
+}
+
+// This alphabet also excludes quotes, backslashes and control bytes in JSON.
+fn valid_name(text: &str) -> bool {
+    !text.is_empty() && text.len() <= 32
+        && text.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+}
+
+pub fn parse(words: &[String]) -> Result<Plan, &'static str> {
+    if words.len() < 2 || words.len() > 65 {
+        return Err("supply a capacity and 1 to 64 jobs");
+    }
+    let capacity = count(&words[0])?;
+    let mut jobs: Vec<Request> = Vec::new();
+    for word in &words[1..] {
+        let Some((name, value)) = word.split_once('=') else {
+            return Err("expected NAME=COUNT");
+        };
+        if !valid_name(name) {
+            return Err("names take 1 to 32 ASCII letters, digits, underscores or hyphens");
+        }
+        for job in &jobs {
+            if job.name.as_str() == name {
+                return Err("duplicate job name");
+            }
+        }
+        jobs.push(Request { name: name.to_string(), want: count(value)? });
+    }
+    Ok(Plan { capacity, jobs })
+}
+
+#[test]
+fn checks_decimal_range() {
+    assert!(count("4294967295").ok() == Some(4294967295));
+    assert!(count("4294967296").is_err());
+    assert!(count("+2").is_err());
+    assert!(count("").is_err());
+}
+
+#[test]
+fn keeps_json_names_safe() {
+    assert!(valid_name("test_32-a"));
+    assert!(!valid_name("job\""));
+    assert!(!valid_name("job\n"));
+    assert!(!valid_name(""));
+}

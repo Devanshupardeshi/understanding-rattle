@@ -1,0 +1,39 @@
+//! One offline plan per invocation. No queue, clock, network or shared state.
+#![dialect(Rust)]
+#![targets("x86_64-linux")]
+
+mod input;
+mod report;
+
+use std::io::{self, Write};
+
+const HELP: &str = "Usage: slotplan CAPACITY NAME=COUNT [NAME=COUNT ...]\nExample: slotplan 12 render=7 export=9 lint=3\n";
+
+fn output(text: &str) -> u8 {
+    let mut out = io::stdout();
+    if out.write_all(text.as_bytes()).is_err() || out.flush().is_err() {
+        let _ = io::stderr().write_all(b"slotplan: output failed\n");
+        return 3;
+    }
+    0
+}
+
+fn invalid(reason: &str) -> u8 {
+    let message = format!("slotplan: {}\n{}", reason, HELP);
+    let _ = io::stderr().write_all(message.as_bytes());
+    2
+}
+
+fn main() -> u8 {
+    let Ok(args) = std::env::try_args() else {
+        return invalid("expected UTF-8 arguments");
+    };
+    let words: Vec<String> = args.skip(1).collect();
+    if words.len() == 1 && words[0].as_str() == "--help" {
+        return output(HELP);
+    }
+    match input::parse(&words) {
+        Ok(plan) => output(&report::json(&plan)),
+        Err(reason) => invalid(reason),
+    }
+}

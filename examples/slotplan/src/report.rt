@@ -1,0 +1,20 @@
+use crate::input::Plan;
+use slots::allocate;
+
+pub fn json(plan: &Plan) -> String {
+    let mut free = plan.capacity;
+    let mut text = format!("{{\"capacity\":{},\"jobs\":[", free);
+    for (index, job) in plan.jobs.iter().enumerate() {
+        let (grant, left) = allocate(free, job.want);
+        if index != 0 {
+            text.push(',');
+        }
+        text.push_str(&format!(
+            "{{\"name\":\"{}\",\"requested\":{},\"granted\":{}}}",
+            job.name, job.want, grant
+        ));
+        free = left;
+    }
+    text.push_str(&format!("],\"remaining\":{}}}\n", free));
+    text
+}

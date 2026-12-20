@@ -1,0 +1,15 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary", "rattle_test")
+
+rattle_binary(
+    name = "slotplan",
+    deps = [
+        "//examples/slots:slots",
+        "@rattle//library/std",
+    ],
+)
+
+rattle_test(
+    name = "slotplan_test",
+    crate = ":slotplan",
+    size = "small",
+)
