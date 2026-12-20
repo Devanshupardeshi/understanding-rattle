@@ -69,6 +69,8 @@ Read the whole guide or jump to the part your project needs. The installed skill
 
 Start with the user's requirements and the [skill instructions](skills/build-rattle/SKILL.md). When working in this repository, follow [AGENTS.md](AGENTS.md). Retrieval clients can read the [chapter index](https://devanshupardeshi.github.io/understanding-rattle/index.json), [compact map](https://devanshupardeshi.github.io/understanding-rattle/llms.txt) or [full guide with source files](https://devanshupardeshi.github.io/understanding-rattle/llms-full.txt).
 
+Browse [ToolIndex](https://toolindex.org/) for other coding agent skills and developer tools.
+
 ## Run Slotplan
 
 The guide includes a working [reference application](guide/slotplan.md). Its [Rattle library](examples/slots/src/lib.rt) specifies the ordered result and remaining capacity. The [command-line adapter](examples/slotplan/src/main.rt) handles arguments, JSON and failures. [Process tests](scripts/check_cli.py) compare the executable with an independent model.
