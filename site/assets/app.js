@@ -34,7 +34,7 @@ if (demo) {
   update();
 }
 
-const dialog = one('#finder'), query = one('#query'), matches = one('#results');
+const dialog = one('#finder'), query = one('#query'), matches = one('#results'), status = one('#search-status');
 const records = JSON.parse(one('#search-data').textContent);
 function find() {
   const terms = query.value.toLowerCase().trim().split(/\s+/);
@@ -60,7 +60,9 @@ function find() {
     matches.append(a);
     if (matches.children.length === 15) break;
   }
-  if (!matches.children.length) matches.textContent = 'No matching section. Try a term like “budget”, “Bazel” or “loop”.';
+  const count = matches.children.length;
+  if (!count) matches.textContent = 'No matching section. Try a term like “budget”, “Bazel” or “loop”.';
+  if (status) status.textContent = count ? `${count} matching ${count === 1 ? 'section' : 'sections'}.` : 'No matching sections.';
 }
 function search() {
   if (!dialog.open) dialog.showModal();
