@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { marked } from 'marked';
+import { renderChapter } from './chapter.mjs';
 
 const repo = 'https://github.com/Devanshupardeshi/understanding-rattle';
 const website = 'https://devanshupardeshi.github.io/understanding-rattle/';
@@ -15,8 +15,6 @@ const write = (file, body) => {
 const html = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const encode = data => JSON.stringify(data).replaceAll('<','\\u003c');
 const num = n => String(n+1).padStart(2,'0');
-const slugify = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const plain = s => s.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[#`*|]/g,'').replace(/\s+/g,' ').trim();
 const pages = JSON.parse(read('site/chapters.json')).map(([slug,label,desc,group],idx) => {
   const file = 'guide/' + slug + '.md';
   const body = read(file);
@@ -48,19 +46,12 @@ const rewrite = (text,source,format) => text.replace(/(\[[^\]\n]+\]\()([^\s)]+)\
 const observations = JSON.parse(read('labs/results.json'));
 const search = [];
 for (const p of pages) {
-  const sections = p.body.split(/^## /m);
+  const {article,sections} = renderChapter(rewrite(p.body,p.file,'html'));
   search.push({slug:p.slug,title:p.label,section:'',anchor:'',text:p.desc});
-  p.toc = [];
-  for (const chunk of sections.slice(1)) {
-    const [title,...lines] = chunk.split('\n');
-    const section = plain(title), anchor = slugify(section);
-    p.toc.push({section,anchor});
-    search.push({slug:p.slug,title:p.label,section,anchor,text:plain(lines.join(' '))});
-  }
+  p.toc = sections;
+  for (const section of sections) search.push({slug:p.slug,title:p.label,...section});
   p.md = rewrite(p.body,p.file,'markdown');
-  let h = 0;
-  p.article = marked.parse(rewrite(p.body,p.file,'html'))
-    .replace(/<h2>/g,()=>'<h2 id="'+p.toc[h++].anchor+'">')
+  p.article = article
     .replaceAll('<table>','<div class="table" tabindex="0"><table>').replaceAll('</table>','</table></div>')
     .replace(/<pre><code class="language-([\w-]+)">/g,'<pre data-lang="$1"><code class="language-$1">');
   if (p.slug === 'experiments') {
