@@ -26,6 +26,32 @@ The program writes one compact line. Here is the same JSON with indentation.
 
 Swapping the first two jobs gives export 9 and render 3. A change in order is a product decision. Total demand and capacity alone cannot tell you who gets the slots.
 
+## Reject a duplicate job name
+
+The following is expected behavior from reading the source (the executable was not run for this example).
+
+```bash
+bazel run //examples/slotplan:slotplan -- 12 render=7 render=9
+```
+
+The Slotplan process exits with status 2, leaves stdout empty and writes the following to stderr (Bazel itself may also print messages):
+
+```text
+slotplan: duplicate job name
+Usage: slotplan CAPACITY NAME=COUNT [NAME=COUNT ...]
+Example: slotplan 12 render=7 export=9 lint=3
+```
+
+In [input.rt](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/examples/slotplan/src/input.rt), the parser already has a valid first request in its local list when it compares the next name against previous names. It returns an error for the second `render`. In [main.rt](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/examples/slotplan/src/main.rt), the error branch calls `invalid` rather than generating or writing a report, so even the valid first request cannot appear as a partial plan.
+
+Use a distinct name for the second job:
+
+```bash
+bazel run //examples/slotplan:slotplan -- 12 render=7 export=9
+```
+
+Expected result: status 0 and one JSON plan on stdout, with grants of 7 and 5 respectively and 0 remaining slots.
+
 ## Follow a request through the source
 
 | Step | File | Responsibility |
