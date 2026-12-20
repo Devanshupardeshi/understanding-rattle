@@ -6,6 +6,7 @@ on:
     paths:
       - 'examples/**'
       - 'scripts/**'
+      - 'labs/**'
       - '.bazel*'
       - 'MODULE.bazel'
       - '.github/workflows/rattle.yml'
@@ -30,3 +31,7 @@ jobs:
         run: bash scripts/verify.sh
       - name: Check that bad allocations fail for the intended clauses
         run: python3 scripts/challenge.py
+      - name: Compare a weak caller with the specified queue
+        run: |
+          python3 labs/clauses.py
+          python3 labs/queue.py
