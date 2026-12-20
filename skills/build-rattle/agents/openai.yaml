@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build with Rattle"
+  short_description: "Design, prove and test applications in Rattle"
+  default_prompt: "Use $build-rattle to implement a Rattle application and report what the contracts and tests establish."
