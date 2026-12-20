@@ -1,6 +1,20 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { renderChapter } from './chapter.mjs';
+
+for (const fence of ['```','~~~']) {
+  const {article,sections} = renderChapter([
+    '# Guide', '', '## Example', '', fence+'text', '## Sample request', fence, '',
+    '## Next `step`', '', 'Find this instruction.'
+  ].join('\n'));
+  assert.match(article, /<code class="language-text">## Sample request\n<\/code>/);
+  assert.doesNotMatch(article, /id="sample-request"/);
+  assert.match(article, /<h2 id="next-step">Next <code>step<\/code><\/h2>/);
+  assert.deepEqual(sections.map(s=>s.anchor), ['example','next-step']);
+  assert.ok(sections[0].text.includes('Sample request'));
+  assert.deepEqual(sections[1], {section:'Next step',anchor:'next-step',text:'Find this instruction.'});
+}
 
 const read = file => fs.readFileSync(file,'utf8').replaceAll('\r','');
 const index = JSON.parse(read('dist/index.json'));
