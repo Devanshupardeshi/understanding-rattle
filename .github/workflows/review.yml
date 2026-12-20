@@ -1,0 +1,36 @@
+name: Fresh Rattle review
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/**'
+      - 'scripts/review.py'
+      - 'scripts/test_review.py'
+      - 'scripts/check_cli.py'
+      - '.bazelversion'
+      - 'MODULE.bazel'
+      - '.github/workflows/review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Exercise the review checks
+        run: python3 scripts/test_review.py
+      - name: Install the pinned compiler with no cross-run proof cache
+        uses: CS21B043/setup-rattle@904e1c6fca6a3562a1964d2b281451dd12ba0316
+        with:
+          commit: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+          cache-proofs: "false"
+      - name: Verify the committed application in a fresh output directory
+        run: python3 scripts/review.py
