@@ -140,7 +140,7 @@ ${p?.slug==='experiments'?'<link rel="stylesheet" href="../assets/lab.css"><scri
 <main id="main">${home?intro:lesson(p)}</main>
 <footer class="wrap bottom"><span>Independent guide · Rattle <a href="https://github.com/anthropics/rattle/tree/${upstream}">${upstream.slice(0,9)}</a></span>
 <a href="${base}llms.txt">llms.txt</a><a href="${base}SKILL.md">Skill</a><a href="${base}sitemap.xml">Sitemap</a><a href="${repo}/blob/main/CONTRIBUTING.md">Contribute</a><a href="${repo}/blob/main/LICENSE">MIT</a><a href="${repo}">GitHub ↗</a></footer>
-<dialog id="finder" aria-label="Search the guide"><div><div class="findbar"><input id="query" aria-label="Search terms" placeholder="Find a concept, command or error" type="search"><button id="close">Close</button></div><div id="results"></div></div></dialog>
+<dialog id="finder" aria-label="Search the guide"><div><div class="findbar"><label class="sr-only" for="query">Search the guide</label><input id="query" placeholder="Find a concept, command or error" type="search"><button id="close">Close</button></div><p id="search-status" class="sr-only" role="status" aria-live="polite"></p><div id="results"></div></div></dialog>
 <script id="search-data" type="application/json">${encode(search)}</script>
 </body>
 </html>\n`;
