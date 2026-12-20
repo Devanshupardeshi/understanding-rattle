@@ -4,7 +4,32 @@ An agent needs the compiler revision, a small example that builds, and a way to 
 
 ## Start an agent session
 
-Give your agent the [portable skill](../skills/build-rattle/SKILL.md) or open [AGENTS.md](../AGENTS.md) in a checkout. A client that supports Agent Skills can discover the `skills/build-rattle` directory when you put that directory in its configured skill location. Keep the upstream [Rattle](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md) and [AnTT](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/antt/SKILL.md) references available alongside it.
+Read the [portable skill](../skills/build-rattle/SKILL.md). If you already have this project open, you can start from [AGENTS.md](../AGENTS.md) without installing anything.
+
+To use the skill in another project, pick **one** install method. With a [recent GitHub CLI](https://cli.github.com/manual/gh_skill_install), run these commands from that project. The preview lets you inspect the files before installing.
+
+```bash
+gh skill preview Devanshupardeshi/understanding-rattle build-rattle
+gh skill install Devanshupardeshi/understanding-rattle build-rattle --agent codex
+```
+
+Use `--agent claude-code` for Claude Code or `--agent github-copilot` for GitHub Copilot. To pin a [published release](https://github.com/Devanshupardeshi/understanding-rattle/releases), append `@v0.1.0` to the skill name in the install command.
+
+For a local copy, point GitHub CLI directly at the `skills` directory. After a website build, the repository root also contains a generated `dist/SKILL.md` that local discovery can mistake for the installable skill.
+
+```bash
+gh skill install ./skills build-rattle --from-local --agent codex
+```
+
+If your CLI has no `gh skill` command, paste this into Codex using the [built-in skill installer](https://github.com/openai/skills).
+
+```text
+$skill-installer install https://github.com/Devanshupardeshi/understanding-rattle/tree/main/skills/build-rattle
+```
+
+For a manual install, copy the entire [build-rattle folder](https://github.com/Devanshupardeshi/understanding-rattle/tree/main/skills/build-rattle) into your client's skills directory. In a fresh session ask the agent to use `build-rattle`. The skill works through a two-call example on its own. The tasks below use this repository's files. Compiling Rattle also requires the [Linux toolchain](setup.md).
+
+For language details, consult the upstream [Rattle](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md) and [AnTT](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/antt/SKILL.md) references at the matching revision.
 
 **Paste this first task into an agent with access to the repository.**
 

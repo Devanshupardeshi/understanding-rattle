@@ -91,7 +91,12 @@ for (const [mask,row] of data.results.entries()) {
   }
   assert.deepEqual(row, {clauses:labelsInOrder,wrong_pairs:wrong,ambiguous_inputs:affected,first_wrong_tuple:witness});
 }
-assert.equal(read('dist/SKILL.md'),read('skills/build-rattle/SKILL.md'));
+const skill = read('skills/build-rattle/SKILL.md');
+assert.equal(read('dist/SKILL.md'),skill);
+const regression = skill.match(/```rattle\n([\s\S]*?)\n```/)?.[1];
+assert.ok(regression && read('examples/slots/src/lib.rt').includes(regression),
+  'The example packaged with build-rattle must match a real library test');
+assert.equal(read('skills/build-rattle/LICENSE'), read('LICENSE'));
 assert.ok(fs.statSync('dist/assets/preview.png').size > 10000);
 const key = process.env.INDEXNOW_KEY?.trim();
 if (key) assert.equal(read('dist/'+key+'.txt'),key);

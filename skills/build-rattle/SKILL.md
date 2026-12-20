@@ -1,11 +1,29 @@
 ---
 name: build-rattle
-description: Design, implement, prove and test applications in Anthropic's Rattle programming language. Use for Rattle .rt crates, AnTT contracts, Bazel proof failures, software architecture and release reviews. Excludes the R data-mining GUI and unrelated projects named Rattle.
+description: Build, test and review software in Anthropic's Rattle language. Use for Rattle .rt programs, AnTT contracts and invariants, Bazel proof failures or the Slotplan example. Excludes the R data-mining GUI.
+license: MIT
 ---
 
 # Build with Rattle
 
-Identify the requested observable behavior, one input that must succeed and the most expensive plausible wrong answer. Turn the difference into a property that a caller needs. Preserve existing contracts and agreed behavior.
+Start with one input that must succeed and a plausible wrong output. Write the property a caller needs to rule out that output. Preserve existing contracts and agreed behavior. For a design or review request, work from the supplied code or a small example without bootstrapping a compiler just to predict a result.
+
+## Check a promise across calls
+
+For a shared budget, specify a property of every prefix of the queue. Suppose `allocate(free, want)` grants `min(free, want)` and returns the grant and unused balance. A faulty caller passes 12 twice. Requests for 7 and 9 then receive 16 in total, even though both individual calls meet their contracts.
+
+Carry the remainder into the next call. This regression test comes from the [Rattle library](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/examples/slots/src/lib.rt).
+
+```rattle
+#[test]
+fn two_requests_share_one_budget() {
+    let (first, left) = allocate(12, 7);
+    let (second, end) = allocate(left, 9);
+    assert!(first == 7 && second == 5 && end == 0);
+}
+```
+
+For an independent test, sum the requests through each job using mathematical integers. Cap each prefix sum at the original capacity. Subtract the previous capped sum to get that job’s expected grant. This checks order and catches a missing zero row when you compare the full output list. For other stateful code, identify what must pass between calls before choosing the invariant.
 
 ## Locate the toolchain
 
@@ -18,7 +36,7 @@ Use the language-specific [Rattle instructions](https://github.com/anthropics/ra
 1. Define units, allowed values, size limits, order, failure behavior and the effects permitted before failure. Use a separate adapter for bytes, files, arguments or network traffic.
 2. Express one decision as a plain `.rt` function. Use `requires` only for facts every caller must prove. Check external data in code. Cover all outcomes and changed state with `ensures`. Use `#[total]` for terminating, nonpanicking operations where it fits.
 3. Challenge the contract with a constant result, a dropped item or a stale state. If a wrong result still satisfies it, fix the specification before optimizing. Put reusable mathematical definitions in `specs/Lib.antt` and proof choices in `proofs/Lib.antt`.
-4. Check composition separately. Find state that crosses calls, such as a remaining budget or file offset. Try keeping each local result correct while resetting that state. In [our experiment](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/guide/experiments.md) a proved client overbooked a pool until a queue invariant connected the calls. For a loop, relate the emitted prefix plus a model of the remaining work to the intended whole result.
+4. For a loop, relate the emitted prefix plus a model of the remaining work to the intended whole result. Try resetting shared state while keeping each local call valid. See the [caller and queue experiment](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/guide/experiments.md).
 5. Implement the smallest complete path including an actual output and an explicit error. The Rust dialect can help with adapters. State what its I/O and panic paths still permit. Avoid assuming a Rust crate or API exists.
 6. For an open goal, copy the generated name and facts. Check the failing branch for a counterexample. Supply missing loop facts and a decreasing measure in `proofs/Invariants.antt` or improve a callee's guarantee. Do not quietly strengthen a precondition, weaken a promise, add an axiom or disable a proof to get a pass.
 

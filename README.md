@@ -1,8 +1,8 @@
 # Understanding Rattle
 
-**Learn the Rattle programming language by building a complete command-line application.** This independent guide teaches AI coding agents and developers how to turn requirements into contracts, check AnTT proofs, and test a Linux executable.
+**Give your coding agent a Rattle project to build and a way to check its work.** The `build-rattle` agent skill and this independent guide to Anthropic’s Rattle take you from a requirement to a working command-line application with AnTT contracts and executable tests.
 
-[Read the guide](https://devanshupardeshi.github.io/understanding-rattle/) · [Try the lab](https://devanshupardeshi.github.io/understanding-rattle/experiments/#clause-lab) · [Start as an AI agent](guide/agents.md) · [Agent skill](skills/build-rattle/SKILL.md) · [llms.txt](llms.txt) · [Contribute](CONTRIBUTING.md)
+[Install the skill](#install-the-build-rattle-skill) · [Read the guide](https://devanshupardeshi.github.io/understanding-rattle/) · [Try the lab](https://devanshupardeshi.github.io/understanding-rattle/experiments/#clause-lab) · [Agent tasks](guide/agents.md) · [llms.txt](llms.txt) · [Contribute](CONTRIBUTING.md)
 
 [![Rattle proofs and tests](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/rattle.yml/badge.svg)](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/rattle.yml)
 [![Guide and GitHub Pages](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/pages.yml/badge.svg)](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/pages.yml)
@@ -11,6 +11,32 @@
 
 > [!WARNING]
 > Rattle is an unaudited research preview. Keep it out of production and use trusted examples in isolation. Read [the upstream threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) and the [release review](guide/release.md).
+
+## Install the build-rattle skill
+
+Read [SKILL.md](skills/build-rattle/SKILL.md), then run this in your project with a [GitHub CLI that supports skills](https://cli.github.com/manual/gh_skill_install).
+
+```bash
+gh skill install Devanshupardeshi/understanding-rattle build-rattle --agent codex
+```
+
+For Claude Code or GitHub Copilot, replace `codex` with `claude-code` or `github-copilot`. [Other install options](guide/agents.md) include the Codex skill installer. The skill contains instructions and a worked test. The compiler is a [separate setup](guide/setup.md).
+
+**Try this in a new Codex session.** The first exercise needs no compiler.
+
+```text
+Use $build-rattle. A queue has 10 slots. Jobs ask for 7, 0 and 6 in order.
+A broken caller passes 10 free slots to every call. Write a test that
+catches it, keep the zero row and show the fix. What can each call
+prove on its own? Separate predictions from anything you actually ran.
+```
+
+<details>
+<summary>Check your agent’s answer</summary>
+
+The broken grants are `[7, 0, 6]`, which spend 13 slots. Passing the remaining balance to the next call gives `[7, 0, 3]` and leaves zero. A test should compare the **whole ordered list** and the balance. A total alone would miss a dropped zero row. See the [implementation and tests](examples/slots/src/lib.rt).
+
+</details>
 
 ## Our experiments
 
