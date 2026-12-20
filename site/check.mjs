@@ -54,7 +54,8 @@ for (const {file,url} of index.sources) {
   assert.equal(read(file),read(at(url)));
   assert.ok(full.includes(read(file).trimEnd()),file);
 }
-for (const file of ['README.md','AGENTS.md',...index.chapters.map(x=>'guide/'+x.html.split('/').at(-2)+'.md')]) {
+assert.equal(read('dist/LICENSE.txt'),read('LICENSE'));
+for (const file of ['README.md','AGENTS.md','CONTRIBUTING.md',...index.chapters.map(x=>'guide/'+x.html.split('/').at(-2)+'.md')]) {
   for (const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
     if (!href.startsWith('https:') && !href.startsWith('#')) {
       assert.ok(fs.existsSync(path.resolve(path.dirname(file),href.split('#')[0])),file+' → '+href);

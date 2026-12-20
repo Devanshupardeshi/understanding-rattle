@@ -139,7 +139,7 @@ ${p?.slug==='experiments'?'<link rel="stylesheet" href="../assets/lab.css"><scri
 </nav></header>
 <main id="main">${home?intro:lesson(p)}</main>
 <footer class="wrap bottom"><span>Independent guide · Rattle <a href="https://github.com/anthropics/rattle/tree/${upstream}">${upstream.slice(0,9)}</a></span>
-<a href="${base}llms.txt">llms.txt</a><a href="${base}SKILL.md">Skill</a><a href="${base}sitemap.xml">Sitemap</a><a href="${repo}">GitHub ↗</a></footer>
+<a href="${base}llms.txt">llms.txt</a><a href="${base}SKILL.md">Skill</a><a href="${base}sitemap.xml">Sitemap</a><a href="${repo}/blob/main/CONTRIBUTING.md">Contribute</a><a href="${repo}/blob/main/LICENSE">MIT</a><a href="${repo}">GitHub ↗</a></footer>
 <dialog id="finder" aria-label="Search the guide"><div><div class="findbar"><input id="query" aria-label="Search terms" placeholder="Find a concept, command or error" type="search"><button id="close">Close</button></div><div id="results"></div></div></dialog>
 <script id="search-data" type="application/json">${encode(search)}</script>
 </body>
@@ -190,6 +190,7 @@ for (const p of pages) {
 }
 for (const f of files) write(snapshot(f),read(f));
 write('AGENTS.md',agents);
+write('LICENSE.txt',read('LICENSE'));
 write('SKILL.md',skill);
 write('llms.txt',indexText);
 write('index.json',JSON.stringify({name,website,repository:repo,upstream,experimentData:website+'experiments/results.json',skill:website+'SKILL.md',sources,

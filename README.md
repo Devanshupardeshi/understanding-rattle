@@ -2,7 +2,7 @@
 
 **Learn the Rattle programming language by building a complete command-line application.** This independent guide teaches AI coding agents and developers how to turn requirements into contracts, check AnTT proofs, and test a Linux executable.
 
-[Read the guide](https://devanshupardeshi.github.io/understanding-rattle/) · [Start as an AI agent](guide/agents.md) · [Agent skill](skills/build-rattle/SKILL.md) · [llms.txt](llms.txt) · [Source map](guide/reference.md)
+[Read the guide](https://devanshupardeshi.github.io/understanding-rattle/) · [Try the lab](https://devanshupardeshi.github.io/understanding-rattle/experiments/#clause-lab) · [Start as an AI agent](guide/agents.md) · [Agent skill](skills/build-rattle/SKILL.md) · [llms.txt](llms.txt) · [Contribute](CONTRIBUTING.md)
 
 [![Rattle proofs and tests](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/rattle.yml/badge.svg)](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/rattle.yml)
 [![Guide and GitHub Pages](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/pages.yml/badge.svg)](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/pages.yml)
@@ -92,6 +92,12 @@ requests of 7, 9 and 3. Explain what each contract rules out. Show one
 bug that passes all four clauses. Check the actual CLI if the toolchain
 is available. Separate compiler results from predictions.
 ```
+
+## Contribute
+
+Try the [contract lab](https://devanshupardeshi.github.io/understanding-rattle/experiments/#clause-lab) and turn off `full`. Can you explain why granting zero is legal? If a step is unclear, [tell us where](https://github.com/Devanshupardeshi/understanding-rattle/issues/new/choose). To send a patch, pick a [good first issue](https://github.com/Devanshupardeshi/understanding-rattle/labels/good%20first%20issue) and follow the [contributor guide](CONTRIBUTING.md). Small examples, counterexamples and corrections are welcome.
+
+The original code and guide are [MIT licensed](LICENSE). Anthropic’s [Rattle](https://github.com/anthropics/rattle/blob/main/LICENSE), dependencies and fonts retain their own licenses.
 
 ## Maintain the guide
 
