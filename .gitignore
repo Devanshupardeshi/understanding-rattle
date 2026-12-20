@@ -1,0 +1,7 @@
+/bazel-*
+/MODULE.bazel.lock
+/user.bazelrc
+/dist/
+/.venv/
+__pycache__/
+*.pyc

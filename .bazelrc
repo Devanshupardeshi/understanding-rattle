@@ -1,0 +1,3 @@
+build --@rattle//bazel:max_type_depth=128
+test --test_output=errors
+try-import %workspace%/user.bazelrc

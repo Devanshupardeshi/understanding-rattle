@@ -1,0 +1,5 @@
+module(name = "understanding_rattle")
+bazel_dep(name = "rattle")
+
+# A sibling checkout of anthropics/rattle. Override with --override_module in CI.
+local_path_override(module_name = "rattle", path = "../rattle/rattle")

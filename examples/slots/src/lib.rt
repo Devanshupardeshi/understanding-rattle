@@ -1,0 +1,41 @@
+//! One step of a first-come, first-served capacity planner.
+//! The pair is (granted slots, remaining slots).
+
+#[total]
+pub fn allocate(free: u32, want: u32) -> (u32, u32)
+    ensures budget { result.0 ≤ free }
+    ensures request { result.0 ≤ want }
+    ensures full { (result.0 ≡ free) ⊎ (result.0 ≡ want) }
+    ensures balance { result.0 + result.1 ≡ free }
+{
+    if want < free {
+        (want, free - want)
+    } else {
+        (free, 0)
+    }
+}
+
+#[test]
+fn smaller_request_preserves_spare_capacity() {
+    let (given, left) = allocate(12, 7);
+    assert!(given == 7 && left == 5);
+}
+
+#[test]
+fn exhausted_budget_grants_nothing() {
+    let (given, left) = allocate(0, 5);
+    assert!(given == 0 && left == 0);
+}
+
+#[test]
+fn exact_fit_at_the_word_limit() {
+    let (given, left) = allocate(4294967295, 4294967295);
+    assert!(given == 4294967295 && left == 0);
+}
+
+#[test]
+fn two_requests_share_one_budget() {
+    let (first, left) = allocate(12, 7);
+    let (second, end) = allocate(left, 9);
+    assert!(first == 7 && second == 5 && end == 0);
+}
