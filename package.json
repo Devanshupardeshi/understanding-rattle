@@ -6,6 +6,7 @@
   },
   "scripts": {
     "build": "node site/build.mjs",
+    "sync:skill": "node site/build.mjs --write-skill --write-index",
     "test": "node site/build.mjs && node site/check.mjs"
   },
   "dependencies": {

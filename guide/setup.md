@@ -67,6 +67,66 @@ export RATTLE_WORKSPACE=/absolute/path/to/rattle/rattle
 bazel build --override_module=rattle="$RATTLE_WORKSPACE" //examples/slots:slots
 ```
 
+## Start a new application in its own workspace
+
+If you have an existing module, use its build conventions. In a new workspace, replace `my_app` with your module name and set the path to the Rattle source directory that contains its own module file. The following layout uses the sibling checkout described above.
+
+```starlark
+module(name = "my_app")
+bazel_dep(name = "rattle")
+local_path_override(module_name = "rattle", path = "../rattle/rattle")
+```
+
+Save that as `MODULE.bazel`. The guide uses Bazel `9.3.1` in [`.bazelversion`](../.bazelversion) and sets its type depth in [`.bazelrc`](../.bazelrc). Check the requirements for your upstream revision before adopting those values.
+
+For an application with separate core logic, put the library in `core/src/lib.rt`. Declare it in `core/BUILD.bazel` with a native test target.
+
+```starlark
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+rattle_library(
+    name = "core",
+    deps = ["@rattle//library/std"],
+    visibility = ["//visibility:public"],
+)
+
+rattle_test(
+    name = "core_test",
+    crate = ":core",
+    size = "small",
+)
+```
+
+Place the entry point in `app/src/main.rt`. Its `app/BUILD.bazel` links the core and declares a separate test target.
+
+```starlark
+load("@rattle//bazel:rules.bzl", "rattle_binary", "rattle_test")
+
+rattle_binary(
+    name = "app",
+    deps = [
+        "//core:core",
+        "@rattle//library/std",
+    ],
+)
+
+rattle_test(
+    name = "app_test",
+    crate = ":app",
+    size = "small",
+)
+```
+
+These are build definitions. Supply the actual implementation, specifications, proof files and tests for your requirements. Keep `specs/` and `proofs/` beside the relevant crate's `src/`. After wiring the entry point to the library, check both targets and run the real interface with your own inputs.
+
+```bash
+bazel build //core:core //app:app
+bazel test //core:core_test //app:app_test
+bazel run //app:app
+```
+
+The definitions adapt the guide's [library](../examples/slots/BUILD.bazel) and [binary](../examples/slotplan/BUILD.bazel). Their prior build results apply to those specific targets. Check your new targets separately.
+
 ## What CI trusts
 
 The [fast workflow](../.github/workflows/rattle.yml) uses a [pinned community installer](https://github.com/CS21B043/setup-rattle/blob/904e1c6fca6a3562a1964d2b281451dd12ba0316/action.yml) on a hosted Linux runner. It checks an archive and compiler digest, fetches the corresponding Anthropic sources, and caches Bazel results. The compiler hash reported by [independent builders](https://github.com/anthropics/rattle/issues/13) is below.

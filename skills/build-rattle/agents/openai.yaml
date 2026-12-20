@@ -1,4 +1,4 @@
 interface:
   display_name: "Build with Rattle"
-  short_description: "Build Rattle apps and check their AnTT contracts"
-  default_prompt: "Use $build-rattle to design a queue with 10 slots and requests of 7, 0 and 6. Show one failing test, the fix and what still needs a compiler check."
+  short_description: "Turn your requirements into a complete Rattle application"
+  default_prompt: "Use $build-rattle to implement my application in Rattle from my requirements, test its behavior and show me how to run it."

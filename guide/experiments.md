@@ -85,6 +85,21 @@ The experiment first builds a clean copy, then changes exactly one argument from
 
 The model says nothing about job names, the text parser or the output bytes. The CLI tests check those separately. Their oracle uses capped prefix sums with Python integers, giving us another way to notice a mismatch.
 
+## Test the handoff
+
+This [regression test](../examples/slots/src/lib.rt) passes the remaining balance to the next call. Resetting it to 12 would change the second grant from 5 to 9.
+
+```rattle
+#[test]
+fn two_requests_share_one_budget() {
+    let (first, left) = allocate(12, 7);
+    let (second, end) = allocate(left, 9);
+    assert!(first == 7 && second == 5 && end == 0);
+}
+```
+
+To calculate expected results independently, sum demand through each job and cap that sum at the original capacity. Subtract the previous capped sum to obtain the current grant. Compare every row and the final balance. A total would miss a dropped zero row.
+
 ## Reproduce the evidence
 
 Run the first command with standard Python 3.10+ on any platform. The other commands need the [Linux setup](setup.md). The experiments create and remove temporary packages, leaving the application's source untouched.

@@ -93,7 +93,26 @@ for (const [mask,row] of data.results.entries()) {
 }
 const skill = read('skills/build-rattle/SKILL.md');
 assert.equal(read('dist/SKILL.md'),skill);
-const regression = skill.match(/```rattle\n([\s\S]*?)\n```/)?.[1];
+const refs = 'skills/build-rattle/references/';
+const chapters = JSON.parse(read('site/chapters.json')).map(([slug]) => slug+'.md');
+const setupTargets = [...read('guide/setup.md').matchAll(/```starlark\n([\s\S]*?)\n```/g)].map(m => m[1]);
+assert.deepEqual(setupTargets, [
+  read('MODULE.bazel').trim().replace('understanding_rattle','my_app').replace(/\n\n#[^\n]*\n/,'\n'),
+  read('examples/slots/BUILD.bazel').trim().replaceAll('slots','core'),
+  read('examples/slotplan/BUILD.bazel').trim().replaceAll('slotplan','app').replace('//examples/slots:slots','//core:core'),
+], 'New application build definitions have drifted from the source targets');
+assert.deepEqual(fs.readdirSync(refs).sort(), [...chapters].sort(), 'Refresh skill chapters with npm run sync:skill');
+for (const name of chapters) {
+  assert.equal(read(refs+name), read('dist/references/'+name), 'Stale '+name+'. Run npm run sync:skill');
+  assert.ok(skill.includes('](references/'+name+')'), 'Missing chapter in SKILL.md: '+name);
+  for (const [,href] of read(refs+name).matchAll(/\]\(([^)]+)\)/g)) {
+    if (href.startsWith('https://') || href.startsWith('#')) continue;
+    const dest = href.split('#')[0];
+    assert.ok(dest === '../SKILL.md' || chapters.includes(dest), name+' has an unbundled link to '+href);
+  }
+}
+const regression = [...read(refs+'experiments.md').matchAll(/```rattle\n([\s\S]*?)\n```/g)]
+  .map(match => match[1]).find(code => code.startsWith('#[test]'));
 assert.ok(regression && read('examples/slots/src/lib.rt').includes(regression),
   'The example packaged with build-rattle must match a real library test');
 assert.equal(read('skills/build-rattle/LICENSE'), read('LICENSE'));

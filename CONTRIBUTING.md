@@ -25,7 +25,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-Edit the Markdown in `guide/`. The build generates `dist/`. If you changed a chapter title or its metadata, run `node site/build.mjs --write-index` before testing and include the updated `llms.txt`. To preview the result, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` and visit `http://127.0.0.1:8000/`.
+Edit the original Markdown in `guide/`. If you changed a chapter or its metadata, run `npm run sync:skill` before testing. Include any regenerated files under `skills/build-rattle/references/` and changes to `llms.txt`. The site build generates `dist/`. To preview it, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist` and visit `http://127.0.0.1:8000/`.
 
 For the finite experiment, run `python3 labs/clauses.py` with Python 3.10+ and compare the output with [the saved counts](labs/results.json). A bounded search can show a counterexample. An exhaustive claim about the whole numeric range needs a separate argument.
 

@@ -1,6 +1,6 @@
 # Teach a coding agent to use Rattle
 
-An agent needs the compiler revision, a small example that builds, and a way to tell whether its work is complete. Give it an observable task and a counterexample. A request to “verify this” leaves the choice of property open.
+Start with your idea or an existing specification. The `build-rattle` skill guides an agent through the entire application, from the behavior you want to the code, tests and instructions for running it. All 11 chapters travel with the skill so the agent can look up a particular rule as it works.
 
 ## Start an agent session
 
@@ -13,7 +13,7 @@ gh skill preview Devanshupardeshi/understanding-rattle build-rattle
 gh skill install Devanshupardeshi/understanding-rattle build-rattle --agent codex
 ```
 
-Use `--agent claude-code` for Claude Code or `--agent github-copilot` for GitHub Copilot. To pin a [published release](https://github.com/Devanshupardeshi/understanding-rattle/releases), append `@v0.1.0` to the skill name in the install command.
+Use `--agent claude-code` for Claude Code or `--agent github-copilot` for GitHub Copilot. To pin a [published release](https://github.com/Devanshupardeshi/understanding-rattle/releases), append its tag to the skill name, as in `build-rattle@v0.2.0`.
 
 For a local copy, point GitHub CLI directly at the `skills` directory. After a website build, the repository root also contains a generated `dist/SKILL.md` that local discovery can mistake for the installable skill.
 
@@ -27,11 +27,26 @@ If your CLI has no `gh skill` command, paste this into Codex using the [built-in
 $skill-installer install https://github.com/Devanshupardeshi/understanding-rattle/tree/main/skills/build-rattle
 ```
 
-For a manual install, copy the entire [build-rattle folder](https://github.com/Devanshupardeshi/understanding-rattle/tree/main/skills/build-rattle) into your client's skills directory. In a fresh session ask the agent to use `build-rattle`. The skill works through a two-call example on its own. The tasks below use this repository's files. Compiling Rattle also requires the [Linux toolchain](setup.md).
+For a manual install, copy the entire [build-rattle folder](https://github.com/Devanshupardeshi/understanding-rattle/tree/main/skills/build-rattle) into your client's skills directory. Compiling Rattle also requires the [Linux toolchain](setup.md).
+
+## Start with your own requirements
+
+Open a fresh session in your project. Use your own words or point your agent to a specification you have already written.
+
+```text
+Use $build-rattle to build my application in Rattle from these requirements.
+[Describe the application or point to your specification.]
+Implement the requested features, integrate them, test the full workflow
+and tell me how to run it. Separate tested results from assumptions.
+```
+
+Check the application through its actual interface. If the agent reports success, ask which test covers each important behavior and which assumptions remain. The compiler can only check the properties the program specifies.
 
 For language details, consult the upstream [Rattle](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md) and [AnTT](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/antt/SKILL.md) references at the matching revision.
 
-**Paste this first task into an agent with access to the repository.**
+## Optional exercises with the reference code
+
+The exercises below use the Understanding Rattle repository. They are separate from your application.
 
 ```text
 Read AGENTS.md and the build-rattle skill. Trace slotplan with capacity 12

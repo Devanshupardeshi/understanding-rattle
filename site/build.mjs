@@ -6,7 +6,7 @@ const repo = 'https://github.com/Devanshupardeshi/understanding-rattle';
 const website = 'https://devanshupardeshi.github.io/understanding-rattle/';
 const upstream = '3237c1496bb7566637d2bacf51c67d8c984d4e56';
 const name = 'Understanding Rattle';
-const summary = 'An independent guide to Anthropic’s Rattle programming language for AI agents and developers. Learn contracts, AnTT proofs and Bazel by building a complete CLI.';
+const summary = 'Build complete applications in Anthropic’s Rattle with your AI coding agent. The build-rattle skill includes 11 chapters on implementation, proofs and testing.';
 const read = file => fs.readFileSync(file,'utf8').replaceAll('\r','');
 const write = (file, body) => {
   fs.mkdirSync(path.dirname('dist/' + file), {recursive:true});
@@ -30,6 +30,12 @@ function link(href, source, format) {
   const [relative,fragment] = href.split('#');
   const local = path.posix.normalize(path.posix.join(path.posix.dirname(source),relative));
   if (local.startsWith('../') || !fs.existsSync(local)) throw new Error('Missing link from '+source+' to '+href);
+  if (format === 'skill') {
+    const suffix = fragment ? '#' + fragment : '';
+    if (inventory.has(local)) return path.posix.basename(local) + suffix;
+    if (local === 'skills/build-rattle/SKILL.md') return '../SKILL.md' + suffix;
+    return repo + '/blob/main/' + local + suffix;
+  }
   if (local === 'labs/results.json') return website+'experiments/results.json';
   const page = inventory.get(local);
   const suffix = fragment ? '#' + fragment : '';
@@ -155,7 +161,7 @@ const indexText = `# Understanding Rattle
 - [Repository](${repo}): Rattle application, AnTT proof configuration, native tests and CI.
 - [Contract experiments](${website}experiments/index.md): One model, all sixteen clause subsets, and a working caller that overbooks the pool.
 - [Experiment data](${website}experiments/results.json): Counterexamples and counts for each clause subset.
-- [Agent skill](${website}SKILL.md): A process for building and reviewing a complete application.
+- [build-rattle agent skill](${website}SKILL.md) guides implementation, integration, proof checks and tests for the user's own application.
 - [Instructions](${website}AGENTS.md): Project layout and checks.
 - [All chapters and example sources](${website}llms-full.txt): One file for clients with a larger context.
 - [Machine-readable index](${website}index.json): HTML and Markdown URLs, revision and source files.
@@ -192,6 +198,15 @@ for (const f of files) write(snapshot(f),read(f));
 write('AGENTS.md',agents);
 write('LICENSE.txt',read('LICENSE'));
 write('SKILL.md',skill);
+// Keep inter-chapter links local in standalone installs. Code lives in the source repository.
+const syncSkill = process.argv.includes('--write-skill');
+if (syncSkill) fs.mkdirSync('skills/build-rattle/references', {recursive:true});
+for (const p of pages) {
+  const file = 'references/' + p.slug + '.md';
+  const bundled = rewrite(p.body, p.file, 'skill');
+  write(file, bundled);
+  if (syncSkill) fs.writeFileSync('skills/build-rattle/' + file, bundled);
+}
 write('llms.txt',indexText);
 write('index.json',JSON.stringify({name,website,repository:repo,upstream,experimentData:website+'experiments/results.json',skill:website+'SKILL.md',sources,
   chapters:pages.map(p=>({title:p.title,description:p.desc,html:p.url,markdown:p.url+'index.md'}))},null,2)+'\n');
