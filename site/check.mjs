@@ -50,6 +50,7 @@ for (const p of index.chapters) {
   assert.ok(md.startsWith('# '+p.title+'\n') && full.includes(md) && read('llms.txt').includes(p.markdown));
 }
 for (const {file,url} of index.sources) {
+  assert.ok(!at(url).split('/').some(part => part.startsWith('.')), 'Pages omits hidden paths '+url);
   assert.equal(read(file),read(at(url)));
   assert.ok(full.includes(read(file).trimEnd()),file);
 }

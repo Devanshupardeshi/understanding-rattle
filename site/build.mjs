@@ -166,7 +166,9 @@ if (read('llms.txt') !== indexText) throw Error('Index out of date. Run node sit
 const files = ['MODULE.bazel','.bazelversion','.bazelrc','examples/slots/BUILD.bazel','examples/slots/src/lib.rt',
  'examples/slots/proofs/Lib.antt','examples/slotplan/BUILD.bazel','examples/slotplan/src/main.rt',
  'examples/slotplan/src/input.rt','examples/slotplan/src/report.rt','scripts/verify.sh','scripts/check_cli.py','scripts/challenge.py'];
-const sources = files.map(file=>({file,url:website+'source/'+file+'.txt'}));
+// Pages omits hidden files. Keep the real names in the manifest.
+const snapshot = file => 'source/' + file.replace(/^\./, 'config-') + '.txt';
+const sources = files.map(file=>({file,url:website+snapshot(file)}));
 const skill = read('skills/build-rattle/SKILL.md');
 const agents = rewrite(read('AGENTS.md'),'AGENTS.md','markdown');
 write('index.html',render());
@@ -174,7 +176,7 @@ for (const p of pages) {
   write(p.slug+'/index.html',render(p));
   write(p.slug+'/index.md',p.md);
 }
-for (const f of files) write('source/'+f+'.txt',read(f));
+for (const f of files) write(snapshot(f),read(f));
 write('AGENTS.md',agents);
 write('SKILL.md',skill);
 write('llms.txt',indexText);
