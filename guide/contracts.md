@@ -41,6 +41,19 @@ When `want < free`, subtraction is safe because the subtrahend is smaller. Takin
 
 The `#[total]` attribute adds termination and freedom from panic under Rattle's assumptions. A bare `ensures` describes a returning call. Read [the threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) for resource failures.
 
+### Zero, exact, and oversized requests
+
+With `free = 12`, three boundary inputs show how both branches satisfy `full` without needing a special case for equality:
+
+| Request (`want`) | Branch taken | Grant (`result.0`) | Remainder (`result.1`) | Side of `full` that holds |
+| ---: | --- | ---: | ---: | --- |
+| 0 | `want < free` | 0 | 12 | `result.0 ≡ want` (right) |
+| 12 | `else` | 12 | 0 | Both (`result.0 ≡ free` and `result.0 ≡ want`) |
+| 13 | `else` | 12 | 0 | `result.0 ≡ free` (left) |
+
+- **Why equality takes the `else` branch:** the condition is strict (`want < free`), so when `want == free` both branches would return `(free, 0)`. Putting equality in `else` avoids an extra branch and keeps `free - want` strictly positive in the `if` branch.
+- **Why a zero grant is valid for `want = 0`:** `request` forbids granting more than `0`, so `(0, 12)` is the only legal result. It satisfies `full` through `result.0 ≡ want`, unlike the buggy `(0, free)` body that ignores a positive request.
+
 ## Call it twice
 
 | Job | Before | Requested | Granted | After |
