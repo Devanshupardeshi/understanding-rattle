@@ -23,6 +23,10 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Check common AnTT pattern mistakes
+        run: |
+          python3 scripts/test_patterns.py
+          python3 scripts/check_patterns.py examples
       - name: Prepare the pinned community compiler and upstream sources
         uses: CS21B043/setup-rattle@904e1c6fca6a3562a1964d2b281451dd12ba0316
         with:
@@ -33,5 +37,5 @@ jobs:
         run: python3 scripts/challenge.py
       - name: Compare a weak caller with the specified queue
         run: |
-          python3 labs/clauses.py
+          python3 labs/clauses.py | diff -u labs/results.json -
           python3 labs/queue.py

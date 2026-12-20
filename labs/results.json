@@ -1,0 +1,226 @@
+{
+  "bound": 8,
+  "inputs": 81,
+  "tuples": 6561,
+  "tuple_order": [
+    "free",
+    "want",
+    "grant",
+    "left"
+  ],
+  "results": [
+    {
+      "clauses": [],
+      "wrong_pairs": 6480,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "budget"
+      ],
+      "wrong_pairs": 3564,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "request"
+      ],
+      "wrong_pairs": 3564,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "budget",
+        "request"
+      ],
+      "wrong_pairs": 2484,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "full"
+      ],
+      "wrong_pairs": 1296,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "budget",
+        "full"
+      ],
+      "wrong_pairs": 972,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "request",
+        "full"
+      ],
+      "wrong_pairs": 972,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "budget",
+        "request",
+        "full"
+      ],
+      "wrong_pairs": 648,
+      "ambiguous_inputs": 81,
+      "first_wrong_tuple": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "balance"
+      ],
+      "wrong_pairs": 324,
+      "ambiguous_inputs": 72,
+      "first_wrong_tuple": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "clauses": [
+        "budget",
+        "balance"
+      ],
+      "wrong_pairs": 324,
+      "ambiguous_inputs": 72,
+      "first_wrong_tuple": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "clauses": [
+        "request",
+        "balance"
+      ],
+      "wrong_pairs": 204,
+      "ambiguous_inputs": 64,
+      "first_wrong_tuple": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "budget",
+        "request",
+        "balance"
+      ],
+      "wrong_pairs": 204,
+      "ambiguous_inputs": 64,
+      "first_wrong_tuple": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "clauses": [
+        "full",
+        "balance"
+      ],
+      "wrong_pairs": 36,
+      "ambiguous_inputs": 36,
+      "first_wrong_tuple": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "clauses": [
+        "budget",
+        "full",
+        "balance"
+      ],
+      "wrong_pairs": 36,
+      "ambiguous_inputs": 36,
+      "first_wrong_tuple": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "clauses": [
+        "request",
+        "full",
+        "balance"
+      ],
+      "wrong_pairs": 0,
+      "ambiguous_inputs": 0,
+      "first_wrong_tuple": null
+    },
+    {
+      "clauses": [
+        "budget",
+        "request",
+        "full",
+        "balance"
+      ],
+      "wrong_pairs": 0,
+      "ambiguous_inputs": 0,
+      "first_wrong_tuple": null
+    }
+  ]
+}
