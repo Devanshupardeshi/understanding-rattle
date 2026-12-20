@@ -15,6 +15,36 @@ pub fn allocate(free: u32, want: u32) -> (u32, u32)
     }
 }
 
+/// Compute every grant, in input order, plus the final unused capacity.
+#[total]
+pub fn plan(capacity: u32, requests: &[u32]) -> (Vec<u32>, u32)
+    ensures sequence { result.0 ≡ specs.grants capacity requests.now }
+    ensures residual { result.1 ≡ specs.leftover capacity requests.now }
+    ensures count { length result.0 ≡ length requests.now }
+{
+    let mut rows = Vec::new();
+    let mut free = capacity;
+    for &want in requests {
+        let (grant, left) = allocate(free, want);
+        rows.push(grant);
+        free = left;
+    }
+    (rows, free)
+}
+
+#[test]
+fn plans_in_order_and_keeps_zero_rows() {
+    let (rows, left) = plan(12, &[7, 9, 0, 3]);
+    assert!(rows.len() == 4 && left == 0);
+    assert!(rows[0] == 7 && rows[1] == 5 && rows[2] == 0 && rows[3] == 0);
+}
+
+#[test]
+fn empty_plan_preserves_every_slot() {
+    let (rows, left) = plan(4294967295, &[]);
+    assert!(rows.len() == 0 && left == 4294967295);
+}
+
 #[test]
 fn smaller_request_preserves_spare_capacity() {
     let (given, left) = allocate(12, 7);

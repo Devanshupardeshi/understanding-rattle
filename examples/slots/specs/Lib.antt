@@ -1,0 +1,10 @@
+-- A model over natural numbers. Subtraction here floors at zero.
+from RattleGenerated.Prelude use List, ℕ, [], ◌∷◌, ◌-◌
+
+abbrev pub grants : ℕ → List ℕ → List ℕ
+grants _ [] = []
+grants free (want ∷ rest) = (free - (free - want)) ∷ grants (free - want) rest
+
+abbrev pub leftover : ℕ → List ℕ → ℕ
+leftover free [] = free
+leftover free (want ∷ rest) = leftover (free - want) rest

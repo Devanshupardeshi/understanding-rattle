@@ -1,0 +1,15 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.slots.crate.given use plan-given
+from Rattle.slots.specs use grants, leftover
+from RattleGenerated.Prelude use length, ◌+◌, ◌++◌, ◌≡◌
+
+-- The concrete prefix and the mathematical suffix still describe one queue.
+abbrev pub plan {𝓁} : plan-given {𝓁, _}
+plan = record {
+  loop-want = λ now.
+    (now.rows ++ grants now.free now.want-iterator ≡ grants now.capacity now.requests.now)
+    × (leftover now.free now.want-iterator ≡ leftover now.capacity now.requests.now)
+    × (length now.rows + length now.want-iterator ≡ length now.requests.now);
+}
