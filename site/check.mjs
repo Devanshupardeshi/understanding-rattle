@@ -1,0 +1,70 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+
+const read = file => fs.readFileSync(file,'utf8').replaceAll('\r','');
+const index = JSON.parse(read('dist/index.json'));
+const base = index.website;
+const titles = new Set(), descriptions = new Set(), anchors = new Map();
+const pages = [base,...index.chapters.map(x=>x.html)];
+const sitemap = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.deepEqual(sitemap,pages);
+assert.equal(new Set(pages).size,pages.length);
+const at = url => {
+  const full = new URL(url);
+  assert.ok(full.href.startsWith(base),url);
+  const file = full.pathname.slice(new URL(base).pathname.length);
+  return 'dist/'+file+(file===''||file.endsWith('/')?'index.html':'');
+};
+for (const url of pages) {
+  const body = read(at(url));
+  assert.ok(body.includes('<link rel="canonical" href="'+url+'">'),url);
+  assert.doesNotMatch(body,/noindex|nofollow/i);
+  assert.equal((body.match(/<h1[ >]/g)||[]).length,1);
+  const schema = JSON.parse(body.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
+  assert.equal(schema.url,url);
+  const title = body.match(/<title>(.+)<\/title>/)[1];
+  const desc = body.match(/name="description" content="([^"]+)"/)[1];
+  assert.ok(title && desc && !titles.has(title) && !descriptions.has(desc),url);
+  titles.add(title); descriptions.add(desc);
+  const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,new Set(ids).size,'Repeated ID in '+url);
+  anchors.set(at(url),new Set(ids));
+  if (url !== base) assert.ok(read('dist/index.html').includes('href="'+url.slice(base.length)+'"'),url);
+}
+let checked = 0;
+for (const url of pages) {
+  for (const [,href] of read(at(url)).matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const link = new URL(href,url);
+    assert.equal(link.protocol,'https:');
+    if (link.origin !== new URL(base).origin) continue;
+    const file = at(link);
+    assert.ok(fs.existsSync(file),href+' in '+url);
+    if (link.hash) assert.ok(anchors.get(file)?.has(link.hash.slice(1)),href+' in '+url);
+    checked++;
+  }
+}
+const full = read('dist/llms-full.txt');
+for (const p of index.chapters) {
+  const md = read(at(p.markdown));
+  assert.ok(md.startsWith('# '+p.title+'\n') && full.includes(md) && read('llms.txt').includes(p.markdown));
+}
+for (const {file,url} of index.sources) {
+  assert.equal(read(file),read(at(url)));
+  assert.ok(full.includes(read(file).trimEnd()),file);
+}
+for (const file of ['README.md','AGENTS.md',...index.chapters.map(x=>'guide/'+x.html.split('/').at(-2)+'.md')]) {
+  for (const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
+    if (!href.startsWith('https:') && !href.startsWith('#')) {
+      assert.ok(fs.existsSync(path.resolve(path.dirname(file),href.split('#')[0])),file+' → '+href);
+    }
+    if (href.startsWith(base)) assert.ok(fs.existsSync(at(href)),href);
+  }
+}
+const example = read('guide/contracts.md').split('```rattle\n')[1].split('\n```')[0];
+assert.ok(read('examples/slots/src/lib.rt').includes(example),'Contract in lesson differs from source');
+assert.equal(read('dist/SKILL.md'),read('skills/build-rattle/SKILL.md'));
+assert.ok(fs.statSync('dist/assets/preview.png').size > 10000);
+const key = process.env.INDEXNOW_KEY?.trim();
+if (key) assert.equal(read('dist/'+key+'.txt'),key);
+console.log('Validated '+pages.length+' canonical pages, '+checked+' local references, the sitemap, source copies and the contract excerpt.');

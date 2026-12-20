@@ -1,0 +1,1 @@
+Space Grotesk, Source Sans 3 and IBM Plex Mono are self-hosted from Fontsource packages under their respective SIL Open Font Licenses. See space-grotesk-LICENSE.txt, source-sans-3-LICENSE.txt and ibm-plex-mono-LICENSE.txt in this folder.

@@ -69,6 +69,8 @@ That is a refactoring exercise. The caller has to prove the precondition at the 
 
 ## Try to break it
 
+Use the [mutation check](../scripts/challenge.py) after the passing build with `python3 scripts/challenge.py`. It creates temporary copies of the library and changes only the smaller-request branch. In [the Linux run](https://github.com/Devanshupardeshi/understanding-rattle/actions/runs/50605584522), granting zero triggered `returns-clause-full` and discarding the remainder triggered `returns-clause-balance`. The check rejects an unrelated build failure as evidence.
+
 In a disposable checkout, replace **only** the function body with `{ (0, free) }`. Run `bazel build //examples/slots:slots` with the same build settings as the passing version. Look for a goal about `full`. A download error, a syntax error or a failing test cannot demonstrate that this promise caught the change.
 
 Next, on a clean copy, replace the result in the first arm with `(want, 0)`. Which clause objects to `(12, 7)` now? The answer is `balance`, because seven plus zero cannot account for twelve. Return to the original source and run both the build and tests.

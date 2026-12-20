@@ -11,8 +11,8 @@ This is an independent Rattle programming guide and a runnable Bazel module. The
 
 ## Repository checks
 
-Run `bash scripts/verify.sh` on a prepared Linux host after any change to Rattle, AnTT, Bazel or behavior. Use [setup](guide/setup.md) to locate the compiler. Never hide a regression by relaxing a clause or changing proof settings. Keep the CLI grammar, JSON, error behavior and independent Python oracle aligned.
+Run `bash scripts/verify.sh` on a prepared Linux host after any change to Rattle, AnTT, Bazel or behavior. After a successful build run `python3 scripts/challenge.py` to check the intended proof failures. Use [setup](guide/setup.md) to locate the compiler. Never hide a regression by relaxing a clause or changing proof settings. Keep the CLI grammar, JSON, error behavior and independent Python oracle aligned.
 
-For guide changes, keep examples and source links in sync. Give each claim a reproducible command or an upstream source. Label hypothetical extensions. The allocator is plain Rattle and the CLI is a Rust-dialect adapter. Their functional guarantees differ.
+For guide changes, run `npm ci --ignore-scripts` and `npm test` with Node 22+. If chapter metadata changed, regenerate `llms.txt` with `node site/build.mjs --write-index`. Keep examples and source links in sync. Give each claim a reproducible command or an upstream source. Label hypothetical extensions. The allocator is plain Rattle and the CLI is a Rust-dialect adapter. Their functional guarantees differ.
 
 Report checks you ran, their results and anything blocked. A working frontend or a passing script alone gives no Rattle proof verdict.

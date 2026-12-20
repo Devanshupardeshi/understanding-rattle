@@ -1,0 +1,17 @@
+{
+  "name": "understanding-rattle",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "test": "node site/build.mjs && node site/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "5.3.2",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "marked": "17.0.5"
+  }
+}

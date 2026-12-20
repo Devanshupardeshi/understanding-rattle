@@ -1,0 +1,27 @@
+<div class="hero wrap">
+  <div class="pitch"><div class="eyebrow"><i></i> Programming language guide</div>
+  <h1>Understanding <br><em>Rattle</em></h1>
+  <p>Learn Anthropic’s Rattle language by building a command-line tool that allocates worker slots. Write the contract, check the proof with AnTT, then test the whole CLI.</p>
+  <div class="buttons"><a class="primary" href="contracts/">Read the contract <span>→</span></a><a class="quiet" href="agents/">For AI agents <span>↗</span></a></div>
+  </div>
+  <section id="allocator" aria-label="Interactive allocation model">
+    <div class="sample-top"><span>slots / lib.rt</span><span>Interactive model</span></div>
+    <div class="formula"><span id="call">allocate(12, 7)</span> <b>→</b> <strong id="answer">(7, 5)</strong></div>
+    <div class="slots" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="legend"><span id="granted">7 granted</span><span id="left">5 left</span></div>
+    <label for="demand">Requested slots <output id="want" for="demand">7</output></label>
+    <input id="demand" type="range" min="0" max="18" value="7" step="1">
+    <div class="statusrow"><span id="status" role="status">4 of 4 clauses hold</span><button id="defect" aria-pressed="false">Try a zero grant</button></div>
+    <p id="note">Each block is one slot. The result gives the grant and the remainder.</p>
+  </section>
+</div>
+<div class="wrap aside-note"><span>Research preview</span><p>This independent guide uses trusted examples. Anthropic warns against deploying this preview. <a href="release/">Read the limits →</a></p></div>
+<section class="wrap curriculum" id="guide">
+<div class="section-title"><h2>Inside the guide</h2><a href="llms.txt">Agent index ↗</a></div>
+{{chapters}}
+</section>
+<div class="wrap closer">
+  <h2>What is Rattle?</h2>
+  <p>Rattle is a Rust-like systems language from Anthropic. You can state what a function promises and ask the build to check a proof. The executable code lives in <code>.rt</code> files. Its contracts and proofs use AnTT.</p>
+  <p>In this browser, the slot diagram evaluates one example in JavaScript. The <a href="https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/rattle.yml">Linux CI runs</a> check the Rattle code and run the application.</p>
+</div>

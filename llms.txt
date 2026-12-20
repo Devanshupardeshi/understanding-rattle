@@ -1,0 +1,30 @@
+# Understanding Rattle
+
+> An independent guide to Anthropic’s Rattle programming language for AI agents and developers. Learn contracts, AnTT proofs and Bazel by building a complete CLI. Rattle is an unaudited research preview for trusted experiments.
+
+## Agent entry points
+
+- [Repository](https://github.com/Devanshupardeshi/understanding-rattle): Rattle application, AnTT proof configuration, native tests and CI.
+- [Agent skill](https://devanshupardeshi.github.io/understanding-rattle/SKILL.md): A process for building and reviewing a complete application.
+- [Instructions](https://devanshupardeshi.github.io/understanding-rattle/AGENTS.md): Project layout and checks.
+- [All chapters and example sources](https://devanshupardeshi.github.io/understanding-rattle/llms-full.txt): One file for clients with a larger context.
+- [Machine-readable index](https://devanshupardeshi.github.io/understanding-rattle/index.json): HTML and Markdown URLs, revision and source files.
+
+## Guide
+
+- [Build Rattle on Linux](https://devanshupardeshi.github.io/understanding-rattle/setup/index.md): Build the Rattle compiler on Linux, configure Bazel and run the first proved target.
+- [Rattle syntax for Rust and Python developers](https://devanshupardeshi.github.io/understanding-rattle/language/index.md): Read ownership, types, references and expressions in plain Rattle, its Rust dialect and AnTT.
+- [Write your first Rattle contract](https://devanshupardeshi.github.io/understanding-rattle/contracts/index.md): Write requires and ensures clauses. Catch an allocator that satisfies its bounds but does no work.
+- [Debug AnTT proofs and loop invariants](https://devanshupardeshi.github.io/understanding-rattle/proofs/index.md): Read generated goals, repair a proof and derive a loop invariant for a queue.
+- [Build a complete Rattle command-line app](https://devanshupardeshi.github.io/understanding-rattle/slotplan/index.md): Trace an application from UTF-8 arguments through checked allocation to JSON and executable tests.
+- [Design a Rattle application from a product brief](https://devanshupardeshi.github.io/understanding-rattle/architecture/index.md): Plan crates, state transitions, persistence, concurrency and error behavior from a product brief.
+- [Production readiness and release checks](https://devanshupardeshi.github.io/understanding-rattle/release/index.md): Package a research build, inspect proof coverage and identify what blocks production deployment.
+- [Teach a coding agent to use Rattle](https://devanshupardeshi.github.io/understanding-rattle/agents/index.md): Use the portable Rattle skill, hand off a feature and review another agent’s work.
+- [Rattle source map and FAQ](https://devanshupardeshi.github.io/understanding-rattle/reference/index.md): Find the relevant upstream code, language rules, standard library, proof assistant and examples.
+
+## Primary sources
+
+- [Anthropic Rattle](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56): The pinned research preview.
+- [Rattle guide](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md): Language rules and examples.
+- [AnTT primer](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md): Proof syntax.
+- [Threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md): Assumptions and limitations.
