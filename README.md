@@ -4,7 +4,7 @@
 
 The [**build-rattle skill**](skills/build-rattle/SKILL.md) includes **[11 chapters](#choose-a-chapter)**. Your agent can consult them as it designs the application around your requirements, writes the code, connects the parts, checks AnTT contracts and tests the result.
 
-[Install the skill](#install-the-build-rattle-skill) · [Download the skill ZIP](https://github.com/Devanshupardeshi/understanding-rattle/releases/latest) · [Read the guide](https://devanshupardeshi.github.io/understanding-rattle/) · [Contribute](CONTRIBUTING.md)
+[Install the skill](#install-the-build-rattle-skill) · [Download the skill ZIP](https://github.com/Devanshupardeshi/understanding-rattle/releases/latest) · [Read the guide](https://devanshupardeshi.github.io/understanding-rattle/) · [Contribute](CONTRIBUTING.md) · [ToolIndex directory](https://toolindex.org/)
 
 [![Rattle proofs and tests](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/rattle.yml/badge.svg)](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/rattle.yml)
 [![Guide and GitHub Pages](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/pages.yml/badge.svg)](https://github.com/Devanshupardeshi/understanding-rattle/actions/workflows/pages.yml)
@@ -68,8 +68,6 @@ Read the whole guide or jump to the part your project needs. The installed skill
 ## For AI agents
 
 Start with the user's requirements and the [skill instructions](skills/build-rattle/SKILL.md). When working in this repository, follow [AGENTS.md](AGENTS.md). Retrieval clients can read the [chapter index](https://devanshupardeshi.github.io/understanding-rattle/index.json), [compact map](https://devanshupardeshi.github.io/understanding-rattle/llms.txt) or [full guide with source files](https://devanshupardeshi.github.io/understanding-rattle/llms-full.txt).
-
-Browse [ToolIndex](https://toolindex.org/) for other coding agent skills and developer tools.
 
 ## Run Slotplan
 
