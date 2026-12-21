@@ -4,15 +4,16 @@
   <p>Tell your AI coding agent what you want to build. The build-rattle skill includes 11 chapters to guide it from your requirements to a complete application in Anthropic’s Rattle.</p>
   <div class="buttons"><a class="primary" href="agents/">Install the skill <span>→</span></a><a class="quiet" href="setup/">Read the guide <span>↗</span></a></div>
   </div>
-  <section id="allocator" aria-label="Interactive allocation model">
-    <div class="sample-top"><span>slots / lib.rt</span><span>Interactive model</span></div>
+  <section id="allocator" aria-label="Slot allocation model">
+    <div class="sample-top"><span>slots / lib.rt</span><span>Allocation model</span></div>
     <div class="formula"><span id="call">allocate(12, 7)</span> <b>→</b> <strong id="answer">(7, 5)</strong></div>
     <div class="slots" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="legend"><span id="granted">7 granted</span><span id="left">5 left</span></div>
     <label for="demand">Requested slots <output id="want" for="demand">7</output></label>
-    <input id="demand" type="range" min="0" max="18" value="7" step="1">
-    <div class="statusrow"><span id="status" role="status">4 of 4 clauses hold</span><button id="defect" aria-pressed="false">Try a zero grant</button></div>
+    <input id="demand" type="range" min="0" max="18" value="7" step="1" disabled>
+    <div class="statusrow"><span id="status" role="status">4 of 4 clauses hold</span><button id="defect" type="button" aria-pressed="false" disabled>Try a zero grant</button></div>
     <p id="note">Each block is one slot. The result gives the grant and the remainder.</p>
+    <p id="allocator-help">Enable JavaScript and reload to change the request or try a zero grant.</p>
   </section>
 </div>
 <div class="wrap experiment-link"><a href="experiments/"><span>Contract experiments</span><strong>How did a proved caller spend 16 of 12 slots?</strong><b aria-hidden="true">→</b></a></div>

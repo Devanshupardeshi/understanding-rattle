@@ -38,6 +38,7 @@ nav a:hover,footer a:hover,.quiet:hover{color:var(--blue)}
 .quiet{color:var(--ink)}
 #allocator{background:var(--blue);color:white;padding:28px 34px 27px;border-radius:21px;min-width:0}
 #allocator :focus-visible{outline-color:var(--lime)}
+#allocator :disabled{cursor:default}
 .sample-top,.legend,.statusrow,#allocator label,.section-title,.bottom,.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sample-top,.legend{font:500 13px/1.5 var(--mono);color:#e3eaff}
 .sample-top{padding-bottom:19px;border-bottom:1px solid #ffffff45}

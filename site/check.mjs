@@ -44,6 +44,16 @@ for (const url of pages) {
     checked++;
   }
 }
+const home = read('dist/index.html');
+const demand = home.match(/<input id="demand"[^>]*>/)?.[0] ?? '';
+const defect = home.match(/<button id="defect"[^>]*>/)?.[0] ?? '';
+assert.match(demand,/\bdisabled(?=\s|>)/,'The demand slider is disabled until JavaScript sets it up');
+assert.match(defect,/\bdisabled(?=\s|>)/,'The zero-grant button is disabled until JavaScript sets it up');
+assert.match(demand,/\bvalue="7"/);
+assert.match(home,/<label for="demand">Requested slots /);
+assert.match(home,/id="call">allocate\(12, 7\)</);
+assert.match(home,/id="answer">\(7, 5\)</);
+assert.match(home,/<p id="allocator-help">[^<]+JavaScript/);
 const full = read('dist/llms-full.txt');
 for (const p of index.chapters) {
   const md = read(at(p.markdown));

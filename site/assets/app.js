@@ -32,6 +32,9 @@ if (demo) {
     update();
   });
   update();
+  slider.disabled = false;
+  toggle.disabled = false;
+  one('#allocator-help').hidden = true;
 }
 
 const dialog = one('#finder'), query = one('#query'), matches = one('#results');
