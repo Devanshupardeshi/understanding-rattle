@@ -55,14 +55,29 @@ for (const {file,url} of index.sources) {
   assert.ok(full.includes(read(file).trimEnd()),file);
 }
 assert.equal(read('dist/LICENSE.txt'),read('LICENSE'));
-for (const file of ['README.md','AGENTS.md','CONTRIBUTING.md',...index.chapters.map(x=>'guide/'+x.html.split('/').at(-2)+'.md')]) {
-  for (const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
+const checkMarkdownLinks = (file,markdown) => {
+  for (const [,href] of markdown.matchAll(/\]\(([^)]+)\)/g)) {
     if (!href.startsWith('https:') && !href.startsWith('#')) {
       assert.ok(fs.existsSync(path.resolve(path.dirname(file),href.split('#')[0])),file+' → '+href);
     }
-    if (href.startsWith(base)) assert.ok(fs.existsSync(at(href)),href);
+    if (href.startsWith(base)) {
+      const link = new URL(href);
+      const target = at(link);
+      const where = file+' → '+href;
+      assert.ok(fs.existsSync(target),where);
+      if (link.hash && target.endsWith('.html')) {
+        assert.ok(anchors.get(target)?.has(link.hash.slice(1)),where);
+      }
+    }
   }
+};
+for (const file of ['README.md','AGENTS.md','CONTRIBUTING.md',...index.chapters.map(x=>'guide/'+x.html.split('/').at(-2)+'.md')]) {
+  checkMarkdownLinks(file,read(file));
 }
+const lab = base+'experiments/#';
+checkMarkdownLinks('fixture.md','[Lab]('+lab+'clause-lab)');
+assert.throws(() => checkMarkdownLinks('fixture.md','[Lab]('+lab+'missing-lab)'),
+  {name:'AssertionError',message:'fixture.md → '+lab+'missing-lab'});
 const example = read('guide/contracts.md').split('```rattle\n')[1].split('\n```')[0];
 assert.ok(read('examples/slots/src/lib.rt').includes(example),'Contract in lesson differs from source');
 assert.ok(read('guide/proofs.md').includes(read('examples/slots/proofs/Lib.antt').trimEnd()),'AnTT rules in the guide changed');
