@@ -69,6 +69,14 @@ Read the whole guide or jump to the part your project needs. The installed skill
 
 Start with the user's requirements and the [skill instructions](skills/build-rattle/SKILL.md). When working in this repository, follow [AGENTS.md](AGENTS.md). Retrieval clients can read the [chapter index](https://devanshupardeshi.github.io/understanding-rattle/index.json), [compact map](https://devanshupardeshi.github.io/understanding-rattle/llms.txt) or [full guide with source files](https://devanshupardeshi.github.io/understanding-rattle/llms-full.txt).
 
+## Try it in your browser
+
+No installation is needed. Open the [interactive allocator](https://devanshupardeshi.github.io/understanding-rattle/). With the default request of 7 from a pool of 12, it shows the grant (7) and the remainder (5), and "4 of 4 clauses hold". Tick **Try a zero grant**: it shows 0 granted and 12 left, and "3 of 4 hold · full fails". Compare this with the intended pair: a zero grant leaves the request unmet.
+
+Then open the [contract lab](https://devanshupardeshi.github.io/understanding-rattle/experiments/#clause-lab). With all four clauses checked, it reports 0 wrong answers. Untick only **full** (labelled "One limit is reached"). The lab then reports 204 wrong answers across 64 of 81 inputs, and its first example reads: "With 1 free and 1 requested, (0, 1) passes. The intended pair is (1, 0)."
+
+With `full` off, the contract still requires the grant to be at most the budget and at most the request, and grant plus remainder to equal the budget. It no longer requires the grant to be the whole request or the whole budget, so a smaller grant can pass. [`labs/clauses.py`](labs/clauses.py) enumerates every value from 0 to 8 for the four quantities (81 inputs, 6,561 tuples) and counts the same 204 wrong tuples. This is a finite enumeration over that range, not a proof for all values and not a compiled Rattle proof; the [experiment notes](guide/experiments.md) explain the counts.
+
 ## Run Slotplan
 
 The guide includes a working [reference application](guide/slotplan.md). Its [Rattle library](examples/slots/src/lib.rt) specifies the ordered result and remaining capacity. The [command-line adapter](examples/slotplan/src/main.rt) handles arguments, JSON and failures. [Process tests](scripts/check_cli.py) compare the executable with an independent model.
