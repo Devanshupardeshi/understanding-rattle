@@ -62,6 +62,23 @@ The [implemented queue](experiments.md) uses an invariant about its remaining su
 
 **At exit** the guard is false. Together with the index bound this gives `i = length jobs`. The prefix facts now describe the whole plan. The [CLI oracle](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/scripts/check_cli.py) implements the capped-prefix calculation. This is an alternative argument. The [checked AnTT invariant](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/examples/slots/proofs/Invariants.antt) uses an ordered list and a recursive model for the suffix. It keeps the same row count and remainder without summing large requests in machine arithmetic.
 
+### Trace a zero-size job
+
+Use the actual [`plan` loop](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/examples/slots/src/lib.rt) with capacity `5` and requests `[2, 0, 6]`. Its `rows` vector contains one grant per request, not just grants that consume capacity.
+
+| Point | `now.rows` (emitted grants) | `now.free` (remaining capacity) | `now.want-iterator` (unprocessed requests) |
+| --- | --- | ---: | --- |
+| Entry | `[]` | 5 | `[2, 0, 6]` |
+| After request 2 | `[2]` | 3 | `[0, 6]` |
+| After request 0 | `[2, 0]` | 3 | `[6]` |
+| After request 6 | `[2, 0, 3]` | 0 | `[]` |
+
+**The zero-size job still advances the loop.** `allocate(3, 0)` returns `(0, 3)`, and the loop calls `rows.push(grant)` even for this zero grant. The free capacity stays at 3 while the emitted row count grows from 1 to 2 and the unprocessed count drops from 2 to 1.
+
+Check the first equality in [`Invariants.antt`](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/examples/slots/proofs/Invariants.antt) just after that step: `now.rows ++ grants now.free now.want-iterator` must equal `grants now.capacity now.requests.now`. Here the former is `[2, 0] ++ grants 3 [6] = [2, 0] ++ [3] = [2, 0, 3]`, the same as `grants 5 [2, 0, 6]`. The other two equalities still hold: the remaining suffix's `leftover 3 [6]` and the whole plan's `leftover 5 [2, 0, 6]` are both 0, and the lengths add to `2 + 1 = 3`.
+
+Use the [recursive definitions of `grants` and `leftover`](https://github.com/Devanshupardeshi/understanding-rattle/blob/main/examples/slots/specs/Lib.antt) to check these values by hand. At exit the suffix is empty, the emitted grants are `[2, 0, 3]`, and the remainder is 0. Skipping `rows.push(0)` would preserve the capacity but break the sequence and row-count equalities.
+
 Read a complete implementation of an invariant in [the reference loop](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/REFERENCE.md#a-loop) and the [halves tests](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/runner/halves).
 
 ## Leave a useful failure report
