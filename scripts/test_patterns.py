@@ -26,6 +26,15 @@ r##"Some RAW ↦ raw"##
 Some /* intervening comment */ REAL ↦ tt'''
         self.assertEqual([x[2] for x in findings(source)], ["REAL"])
 
+    def test_quote_character_does_not_hide_later_arms(self):
+        source = r"""let delimiter = b'"';
+Some LIMIT ↦ tt
+"Some TEXT ↦ tt"
+let escaped = '\"';
+Some MAX ↦ tt
+"""
+        self.assertEqual(list(findings(source)), [(2, 6, "LIMIT"), (5, 6, "MAX")])
+
     def test_ignores_rust_and_unrelated_names(self):
         self.assertEqual(list(findings("Some(LIMIT) => x\nNotSome MAX ↦ tt")), [])
 

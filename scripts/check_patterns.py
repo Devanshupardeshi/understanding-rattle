@@ -17,7 +17,7 @@ PATTERN = re.compile(
 )
 # Recognize strings before looking for comments inside them. Unterminated block
 # comments and raw strings mask the rest. The compiler handles invalid syntax.
-START = re.compile(r'//|/\*|(?<!\w)br(?P<br>#+)?"|(?<!\w)r(?P<r>#+)?"|"|(?<!\S)--')
+START = re.compile(r"""//|/\*|(?<!\w)br(?P<br>#+)?"|(?<!\w)r(?P<r>#+)?"|'\\?"'|"|(?<!\S)--""")
 BLOCK = re.compile(r"/\*|\*/")
 STRING = re.compile(r'\\[\s\S]|"')
 
@@ -29,6 +29,8 @@ def masked(source):
     while hit := START.search(source, pos):
         start, pos = hit.span()
         token = hit.group()
+        if token.startswith("'"):
+            continue
         if token in ("//", "--"):
             end = source.find("\n", pos)
             pos = len(source) if end == -1 else end
